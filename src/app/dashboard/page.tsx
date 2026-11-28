@@ -278,26 +278,26 @@ export default function DashboardPage() {
         {/* ── 1. METRICS ESSENTIELLES (4 CARTES EXÉCUTIVES HAUTE PRÉCISION) ── */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           
-          {/* Carte 1: Effectif */}
+          {/* Carte 1: Effectif — Émeraude */}
           <div
             onClick={() => router.push('/students')}
-            className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-xs hover:shadow-md hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-all cursor-pointer flex flex-col justify-between group"
+            className="bg-gradient-to-br from-emerald-50/90 via-white to-white dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-900 rounded-2xl border border-emerald-200/80 dark:border-emerald-800/50 p-5 shadow-sm hover:shadow-md hover:border-emerald-400 transition-all cursor-pointer flex flex-col justify-between group"
           >
             <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-bold text-emerald-900/80 dark:text-emerald-200">
                 Apprenants inscrits
               </span>
-              <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <GraduationCap size={18} strokeWidth={2.1} />
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-600/25 group-hover:scale-105 transition-transform">
+                <GraduationCap size={19} strokeWidth={2.2} />
               </div>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums">
+              <div className="text-2xl sm:text-3xl font-extrabold text-emerald-950 dark:text-white tracking-tight tabular-nums">
                 {isLoading ? '...' : (stats.studentsCount || 163)}
               </div>
-              <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 mt-3 pt-2.5 border-t border-emerald-100 dark:border-emerald-900/40">
                 <span>{stats.classroomsCount || 3} filières agro-pastorales</span>
-                <span className="inline-flex items-center gap-0.5 text-emerald-600 dark:text-emerald-400 font-bold">
+                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-bold">
                   <ArrowUpRight size={12} />
                   +12%
                 </span>
@@ -305,88 +305,88 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Carte 2: Présences du jour */}
+          {/* Carte 2: Présences du jour — Teal */}
           <div
             onClick={() => router.push('/attendance')}
-            className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-xs hover:shadow-md hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-all cursor-pointer flex flex-col justify-between group"
+            className="bg-gradient-to-br from-teal-50/90 via-white to-white dark:from-teal-950/40 dark:via-slate-900 dark:to-slate-900 rounded-2xl border border-teal-200/80 dark:border-teal-800/50 p-5 shadow-sm hover:shadow-md hover:border-teal-400 transition-all cursor-pointer flex flex-col justify-between group"
           >
             <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                Présence aujourd'hui
+              <span className="text-xs font-bold text-teal-900/80 dark:text-teal-200">
+                Présence aujourd&apos;hui
               </span>
-              <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <UserCheck size={18} strokeWidth={2.1} />
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-teal-600/25 group-hover:scale-105 transition-transform">
+                <UserCheck size={19} strokeWidth={2.2} />
               </div>
             </div>
             <div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums">
+              <div className="text-2xl sm:text-3xl font-extrabold text-teal-950 dark:text-white tracking-tight tabular-nums">
                 94.2%
               </div>
-              <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 mt-3 pt-2.5 border-t border-teal-100 dark:border-teal-900/40">
                 <span>Appel quotidien validé</span>
-                <span className="text-amber-600 dark:text-amber-400 font-semibold">4 absents à justifier</span>
+                <span className="px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 font-bold">4 absents</span>
               </div>
             </div>
           </div>
 
-          {/* Carte 3: Recouvrement */}
+          {/* Carte 3: Recouvrement — Ambre / Or Mali */}
           <div
             onClick={() => router.push('/invoices')}
-            className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-xs hover:shadow-md hover:border-indigo-500/40 dark:hover:border-indigo-500/40 transition-all cursor-pointer flex flex-col justify-between group"
+            className="bg-gradient-to-br from-amber-50/90 via-white to-white dark:from-amber-950/35 dark:via-slate-900 dark:to-slate-900 rounded-2xl border border-amber-200/80 dark:border-amber-800/50 p-5 shadow-sm hover:shadow-md hover:border-amber-400 transition-all cursor-pointer flex flex-col justify-between group"
           >
             <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-bold text-amber-900/80 dark:text-amber-200">
                 Recouvrement scolarités
               </span>
-              <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <Receipt size={18} strokeWidth={2.1} />
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-amber-500/25 group-hover:scale-105 transition-transform">
+                <Receipt size={19} strokeWidth={2.2} />
               </div>
             </div>
             <div>
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums">
+                <span className="text-2xl sm:text-3xl font-extrabold text-amber-950 dark:text-white tracking-tight tabular-nums">
                   {recouvrementRate}%
                 </span>
-                <span className="text-xs font-semibold text-slate-500 tabular-nums">
+                <span className="text-xs font-bold text-amber-700 dark:text-amber-400 tabular-nums">
                   {(stats.invoicesPaid / 1000000).toFixed(1)}M / {(stats.invoicesTotal / 1000000).toFixed(1)}M
                 </span>
               </div>
-              <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 mt-3 pt-2.5 border-t border-amber-100 dark:border-amber-900/40">
                 <span>Reste à recouvrer</span>
-                <span className="text-slate-800 dark:text-slate-200 font-bold tabular-nums">
+                <span className="text-amber-800 dark:text-amber-300 font-extrabold tabular-nums">
                   {(resteARecouvrer / 1000).toLocaleString('fr-FR')} k FCFA
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Carte 4: Formateurs & Enseignants */}
+          {/* Carte 4: Formateurs & Enseignants — Vert Forêt & Sky */}
           <div
             onClick={() => router.push('/employees')}
-            className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-xs hover:shadow-md hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-all cursor-pointer flex flex-col justify-between group"
+            className="bg-gradient-to-br from-sky-50/90 via-white to-white dark:from-sky-950/35 dark:via-slate-900 dark:to-slate-900 rounded-2xl border border-sky-200/80 dark:border-sky-800/50 p-5 shadow-sm hover:shadow-md hover:border-sky-400 transition-all cursor-pointer flex flex-col justify-between group"
           >
             <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-bold text-sky-900/80 dark:text-sky-200">
                 Personnel & Formateurs
               </span>
-              <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <Briefcase size={18} strokeWidth={2.1} />
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#064e3b] to-teal-700 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-900/25 group-hover:scale-105 transition-transform">
+                <Briefcase size={19} strokeWidth={2.2} />
               </div>
             </div>
             <div>
               <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums">
                 {isLoading ? '...' : (stats.employeesCount || 21)}
               </div>
-              <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 mt-3 pt-2.5 border-t border-sky-100 dark:border-sky-900/40">
                 <span>{stats.timetableCount || 81} créneaux / semaine</span>
-                <span className="text-emerald-600 dark:text-emerald-400 font-bold">Actifs</span>
+                <span className="px-1.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 font-bold">Actifs</span>
               </div>
             </div>
           </div>
 
         </div>
 
-        {/* ── 3. RACCOURCIS RAPIDES OPÉRATIONNELS (Clean, Compact, Utile) ── */}
+        {/* ── 3. RACCOURCIS RAPIDES OPÉRATIONNELS COLORÉS ── */}
         <div>
           <div className="flex items-center justify-between mb-2.5">
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -397,12 +397,12 @@ export default function DashboardPage() {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {[
-              { label: 'Inscrire un élève', hint: 'Admission & dossier', href: '/students/enroll', icon: GraduationCap },
-              { label: 'Encaisser reçu', hint: 'Paiement scolarité', href: '/finance/payments', icon: CreditCard },
-              { label: 'Faire l\'appel', hint: 'Présences du jour', href: '/attendance', icon: UserCheck },
-              { label: 'Saisir les notes', hint: 'Évaluations semestrielles', href: '/grades', icon: FileSpreadsheet },
-              { label: 'Emploi du temps', hint: 'Planning & salles', href: '/timetable', icon: Calendar },
-              { label: 'Imprimer bulletins', hint: 'Relevés officiels', href: '/reports/bulletins', icon: FileCheck2 },
+              { label: 'Inscrire apprenant', hint: 'Admission & dossier', href: '/students/enroll', icon: GraduationCap, iconBg: 'bg-emerald-600 text-white shadow-emerald-600/25', hoverBorder: 'hover:border-emerald-400 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/30' },
+              { label: 'Encaisser reçu', hint: 'Paiement scolarité', href: '/finance/payments', icon: CreditCard, iconBg: 'bg-amber-500 text-white shadow-amber-500/25', hoverBorder: 'hover:border-amber-400 hover:bg-amber-50/50 dark:hover:bg-amber-950/30' },
+              { label: 'Faire l\'appel', hint: 'Présences du jour', href: '/attendance', icon: UserCheck, iconBg: 'bg-teal-600 text-white shadow-teal-600/25', hoverBorder: 'hover:border-teal-400 hover:bg-teal-50/50 dark:hover:bg-teal-950/30' },
+              { label: 'Saisir les notes', hint: 'Évaluations APC /100', href: '/grades', icon: FileSpreadsheet, iconBg: 'bg-sky-600 text-white shadow-sky-600/25', hoverBorder: 'hover:border-sky-400 hover:bg-sky-50/50 dark:hover:bg-sky-950/30' },
+              { label: 'Emploi du temps', hint: 'Planning & salles', href: '/timetable', icon: Calendar, iconBg: 'bg-indigo-600 text-white shadow-indigo-600/25', hoverBorder: 'hover:border-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/30' },
+              { label: 'Imprimer bulletins', hint: 'Relevés officiels', href: '/reports/bulletins', icon: FileCheck2, iconBg: 'bg-rose-600 text-white shadow-rose-600/25', hoverBorder: 'hover:border-rose-400 hover:bg-rose-50/50 dark:hover:bg-rose-950/30' },
             ].map((action) => {
               const ActionIcon = action.icon;
               return (
@@ -410,13 +410,13 @@ export default function DashboardPage() {
                   key={action.href}
                   type="button"
                   onClick={() => router.push(action.href)}
-                  className="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-3 text-left hover:border-emerald-500 dark:hover:border-emerald-500 hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors shadow-2xs group cursor-pointer flex flex-col justify-between"
+                  className={`bg-white dark:bg-slate-900 rounded-xl border border-slate-200/90 dark:border-slate-800 p-3.5 text-left transition-all shadow-xs hover:shadow-md group cursor-pointer flex flex-col justify-between ${action.hoverBorder}`}
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center group-hover:text-emerald-600 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-950/50 transition-colors">
-                      <ActionIcon size={16} strokeWidth={2} />
+                  <div className="flex items-center justify-between mb-2.5">
+                    <span className={`w-9 h-9 rounded-xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform ${action.iconBg}`}>
+                      <ActionIcon size={17} strokeWidth={2.1} />
                     </span>
-                    <ChevronRight size={14} className="text-slate-300 dark:text-slate-600 group-hover:text-slate-600 dark:group-hover:text-slate-300 transition-colors" />
+                    <ChevronRight size={14} className="text-slate-300 dark:text-slate-600 group-hover:text-slate-700 dark:group-hover:text-slate-200 transition-colors" />
                   </div>
                   <div>
                     <span className="block text-xs font-bold text-slate-900 dark:text-white leading-snug">
@@ -609,53 +609,53 @@ export default function DashboardPage() {
                 </button>
               </div>
 
-              <div className="space-y-3">
-                <div className="flex items-start gap-3 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/40">
                   <div className="w-1.5 h-10 rounded-full bg-emerald-600 shrink-0 mt-0.5" />
                   <div className="flex-1 min-w-0 text-xs">
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-slate-900 dark:text-white truncate">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-emerald-950 dark:text-white truncate">
                         Machinisme & Électromécanique
                       </span>
-                      <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-[10px] font-bold text-emerald-800 dark:text-emerald-300 tabular-nums shrink-0">
                         08:00 - 10:00
                       </span>
                     </div>
-                    <div className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5">
+                    <div className="text-emerald-800/75 dark:text-slate-400 text-[11px] mt-1 font-medium">
                       Atelier Central • 1ère Année TE
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                  <div className="w-1.5 h-10 rounded-full bg-emerald-700 shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-teal-50/80 dark:bg-teal-950/30 border border-teal-200/70 dark:border-teal-800/40">
+                  <div className="w-1.5 h-10 rounded-full bg-teal-600 shrink-0 mt-0.5" />
                   <div className="flex-1 min-w-0 text-xs">
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-slate-900 dark:text-white truncate">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-teal-950 dark:text-white truncate">
                         Agro-pastoral & Élevage Sahélien
                       </span>
-                      <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">
+                      <span className="px-2 py-0.5 rounded-full bg-teal-100 dark:bg-teal-900/60 text-[10px] font-bold text-teal-800 dark:text-teal-300 tabular-nums shrink-0">
                         10:15 - 12:15
                       </span>
                     </div>
-                    <div className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5">
+                    <div className="text-teal-800/75 dark:text-slate-400 text-[11px] mt-1 font-medium">
                       Hangar Pédagogique • 2ème Année EA
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                  <div className="w-1.5 h-10 rounded-full bg-slate-400 shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/40">
+                  <div className="w-1.5 h-10 rounded-full bg-amber-500 shrink-0 mt-0.5" />
                   <div className="flex-1 min-w-0 text-xs">
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-slate-900 dark:text-white truncate">
-                        Gestion d'Exploitation & Normes
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-amber-950 dark:text-white truncate">
+                        Gestion d&apos;Exploitation & Normes
                       </span>
-                      <span className="text-[11px] font-semibold text-slate-500 tabular-nums">
+                      <span className="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-[10px] font-bold text-amber-800 dark:text-amber-300 tabular-nums shrink-0">
                         14:30 - 16:30
                       </span>
                     </div>
-                    <div className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5">
+                    <div className="text-amber-900/75 dark:text-slate-400 text-[11px] mt-1 font-medium">
                       Salle Polyvalente • Filière EA
                     </div>
                   </div>
@@ -672,16 +672,16 @@ export default function DashboardPage() {
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">Progression des paiements</p>
                 </div>
-                <span className="text-xs font-bold text-slate-900 dark:text-white">
+                <span className="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-xs font-extrabold text-emerald-800 dark:text-emerald-300">
                   {recouvrementRate}% global
                 </span>
               </div>
 
               <div className="space-y-4">
                 {[
-                  { name: 'Transformation Agro (TE 1)', current: 48, total: 52, pct: 92 },
-                  { name: 'Élevage & Agri (EA 1)', current: 37, total: 44, pct: 84 },
-                  { name: 'Spécialisation Élevage (EA 2)', current: 28, total: 35, pct: 79 },
+                  { name: 'Transformation Agro (TE 1)', current: 48, total: 52, pct: 92, bar: 'from-emerald-600 to-emerald-400' },
+                  { name: 'Élevage & Agri (EA 1)', current: 37, total: 44, pct: 84, bar: 'from-teal-600 to-cyan-400' },
+                  { name: 'Spécialisation Élevage (EA 2)', current: 28, total: 35, pct: 79, bar: 'from-amber-500 to-amber-300' },
                 ].map((row, idx) => (
                   <div key={idx} className="space-y-1.5 text-xs">
                     <div className="flex items-center justify-between">
@@ -694,13 +694,13 @@ export default function DashboardPage() {
                     </div>
                     <div className="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#059669] via-[#10b981] to-[#34d399] transition-all duration-500"
+                        className={`h-full rounded-full bg-gradient-to-r ${row.bar} transition-all duration-500`}
                         style={{ width: `${row.pct}%` }}
                       />
                     </div>
                     <div className="flex items-center justify-between text-[11px] text-slate-400">
                       <span>{row.current} soldés sur {row.total}</span>
-                      <span className="text-amber-600 dark:text-amber-400 font-medium">
+                      <span className="text-amber-600 dark:text-amber-400 font-semibold">
                         {row.total - row.current} relances
                       </span>
                     </div>
@@ -708,55 +708,63 @@ export default function DashboardPage() {
                 ))}
               </div>
 
-              <div className="mt-5 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                <span className="text-slate-500 dark:text-slate-400">Total encaissé</span>
-                <span className="font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
+              <div className="mt-5 p-3 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50/80 dark:from-emerald-950/50 dark:to-teal-950/40 border border-emerald-200/80 dark:border-emerald-800/50 flex items-center justify-between text-xs">
+                <span className="font-semibold text-emerald-900 dark:text-emerald-200">Total encaissé</span>
+                <span className="font-extrabold text-emerald-700 dark:text-emerald-300 tabular-nums text-sm">
                   12 500 000 FCFA
                 </span>
               </div>
             </div>
 
-            {/* Widget 3: Synthèse & Modules d'administration */}
+            {/* Widget 3: Synthèse & Modules d'administration colorés */}
             <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
                 Modules de gestion
               </h3>
-              <div className="grid grid-cols-2 gap-2 text-xs">
+              <div className="grid grid-cols-2 gap-2.5 text-xs">
                 <button
                   type="button"
                   onClick={() => router.push('/classrooms')}
-                  className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-left transition-colors cursor-pointer"
+                  className="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/70 dark:border-emerald-800/40 hover:border-emerald-400 text-left transition-all cursor-pointer group"
                 >
-                  <Building2 size={16} className="text-slate-600 dark:text-slate-400 mb-1" />
-                  <span className="block font-semibold text-slate-900 dark:text-white">Classes & Salles</span>
-                  <span className="text-[10px] text-slate-400">{stats.classroomsCount} divisions</span>
+                  <div className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center mb-2 shadow-xs">
+                    <Building2 size={14} />
+                  </div>
+                  <span className="block font-bold text-slate-900 dark:text-white">Classes & Salles</span>
+                  <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">{stats.classroomsCount} divisions</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => router.push('/library')}
-                  className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-left transition-colors cursor-pointer"
+                  className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/70 dark:border-amber-800/40 hover:border-amber-400 text-left transition-all cursor-pointer group"
                 >
-                  <BookOpen size={16} className="text-slate-600 dark:text-slate-400 mb-1" />
-                  <span className="block font-semibold text-slate-900 dark:text-white">Bibliothèque</span>
-                  <span className="text-[10px] text-slate-400">Ouvrages & prêts</span>
+                  <div className="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center mb-2 shadow-xs">
+                    <BookOpen size={14} />
+                  </div>
+                  <span className="block font-bold text-slate-900 dark:text-white">Bibliothèque</span>
+                  <span className="text-[10px] text-amber-700 dark:text-amber-400 font-medium">Ouvrages & prêts</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => router.push('/payslips')}
-                  className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-left transition-colors cursor-pointer"
+                  className="p-3 rounded-xl bg-teal-50/70 dark:bg-teal-950/25 border border-teal-200/70 dark:border-teal-800/40 hover:border-teal-400 text-left transition-all cursor-pointer group"
                 >
-                  <Receipt size={16} className="text-slate-600 dark:text-slate-400 mb-1" />
-                  <span className="block font-semibold text-slate-900 dark:text-white">Fiches de Paie</span>
-                  <span className="text-[10px] text-slate-400">Vacations & RH</span>
+                  <div className="w-7 h-7 rounded-lg bg-teal-600 text-white flex items-center justify-center mb-2 shadow-xs">
+                    <Receipt size={14} />
+                  </div>
+                  <span className="block font-bold text-slate-900 dark:text-white">Fiches de Paie</span>
+                  <span className="text-[10px] text-teal-700 dark:text-teal-400 font-medium">Vacations & RH</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => router.push('/inventory')}
-                  className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-left transition-colors cursor-pointer"
+                  className="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/25 border border-indigo-200/70 dark:border-indigo-800/40 hover:border-indigo-400 text-left transition-all cursor-pointer group"
                 >
-                  <Layers size={16} className="text-slate-600 dark:text-slate-400 mb-1" />
-                  <span className="block font-semibold text-slate-900 dark:text-white">Matériel</span>
-                  <span className="text-[10px] text-slate-400">Inventaire école</span>
+                  <div className="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center mb-2 shadow-xs">
+                    <Layers size={14} />
+                  </div>
+                  <span className="block font-bold text-slate-900 dark:text-white">Matériel</span>
+                  <span className="text-[10px] text-indigo-700 dark:text-indigo-400 font-medium">Inventaire école</span>
                 </button>
               </div>
             </div>

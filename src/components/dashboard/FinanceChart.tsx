@@ -51,14 +51,14 @@ export function FinanceChart({ isLoading }: { isLoading: boolean }) {
           <p className="text-xs text-slate-500 dark:text-slate-400">Évolution mensuelle des encaissements et décaissements</p>
         </div>
         
-        <div className="flex items-center gap-4 text-xs">
-          <div className="flex items-center gap-1.5">
-            <div className="w-2.5 h-2.5 rounded-sm bg-blue-600" />
-            <span className="text-slate-600 dark:text-slate-400 font-medium">Recettes (+18%)</span>
+        <div className="flex items-center gap-3 text-xs">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800/50">
+            <div className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
+            <span className="text-emerald-800 dark:text-emerald-300 font-bold">Recettes (+18%)</span>
           </div>
-          <div className="flex items-center gap-1.5">
-            <div className="w-2.5 h-2.5 rounded-sm bg-slate-400 dark:bg-slate-600" />
-            <span className="text-slate-600 dark:text-slate-400 font-medium">Dépenses</span>
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200/70 dark:border-amber-800/50">
+            <div className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+            <span className="text-amber-800 dark:text-amber-300 font-bold">Dépenses</span>
           </div>
         </div>
       </div>
@@ -68,39 +68,39 @@ export function FinanceChart({ isLoading }: { isLoading: boolean }) {
           <AreaChart data={REVENUE_DATA} margin={{ top: 10, right: 10, left: -15, bottom: 0 }}>
             <defs>
               <linearGradient id="colorRec" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#2563eb" stopOpacity={0.15} />
-                <stop offset="100%" stopColor="#2563eb" stopOpacity={0} />
+                <stop offset="0%" stopColor="#059669" stopOpacity={0.28} />
+                <stop offset="100%" stopColor="#059669" stopOpacity={0.02} />
               </linearGradient>
               <linearGradient id="colorDep" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#64748b" stopOpacity={0.1} />
-                <stop offset="100%" stopColor="#64748b" stopOpacity={0} />
+                <stop offset="0%" stopColor="#d97706" stopOpacity={0.20} />
+                <stop offset="100%" stopColor="#d97706" stopOpacity={0.02} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" className="dark:stroke-slate-800" />
             <XAxis 
               dataKey="name" 
-              stroke="#94a3b8" 
+              stroke="#64748b" 
               fontSize={11} 
               tickLine={false} 
               axisLine={false} 
               dy={10}
             />
             <YAxis 
-              stroke="#94a3b8" 
+              stroke="#64748b" 
               fontSize={11} 
               tickLine={false} 
               axisLine={false} 
               tickFormatter={(v) => `${(v / 1000000).toFixed(1)}M`}
               dx={-5}
             />
-            <Tooltip content={<CustomTooltip />} cursor={{ stroke: '#cbd5e1', strokeWidth: 1 }} />
+            <Tooltip content={<CustomTooltip />} cursor={{ stroke: '#10b981', strokeWidth: 1.5, strokeDasharray: '3 3' }} />
             
             <Area 
               type="monotone" 
               name="Recettes" 
               dataKey="recettes" 
-              stroke="#2563eb" 
-              strokeWidth={2} 
+              stroke="#059669" 
+              strokeWidth={2.5} 
               fillOpacity={1} 
               fill="url(#colorRec)" 
             />
@@ -108,8 +108,8 @@ export function FinanceChart({ isLoading }: { isLoading: boolean }) {
               type="monotone" 
               name="Dépenses" 
               dataKey="dépenses" 
-              stroke="#64748b" 
-              strokeWidth={1.5} 
+              stroke="#d97706" 
+              strokeWidth={2} 
               strokeDasharray="4 4"
               fillOpacity={1} 
               fill="url(#colorDep)" 
