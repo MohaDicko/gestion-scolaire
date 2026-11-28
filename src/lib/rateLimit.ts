@@ -65,7 +65,13 @@ export async function rateLimit(key: string, options: RateLimitOptions): Promise
           });
       }
 
-      const { success, remaining, reset } = await limiter.limit(key);
+      const timeoutPromise = new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('Upstash rate limit timeout')), 500)
+      );
+      const { success, remaining, reset } = await Promise.race([
+        limiter.limit(key),
+        timeoutPromise,
+      ]);
       return { success, remaining, resetAt: reset };
     } catch (error) {
       console.warn("Upstash rate limit failed, falling back to memory:", error);

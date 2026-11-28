@@ -43,7 +43,19 @@ export async function POST(request: Request) {
     
     const { email, password } = result.data;
 
-    const user = await prisma.user.findUnique({ where: { email } });
+    const user = await prisma.user.findUnique({
+      where: { email },
+      select: {
+        id: true,
+        email: true,
+        password: true,
+        firstName: true,
+        lastName: true,
+        role: true,
+        tenantId: true,
+        isActive: true,
+      },
+    });
 
     // --- Domain/Subdomain Verification ---
     const host = request.headers.get('host') || '';
@@ -97,26 +109,21 @@ async function handleLogin(user: any) {
     tenantId: user.tenantId,
   };
 
-  // accessToken short-lived (15min) stored in memory via localStorage
-  const accessToken = await encrypt(sessionPayload, '15m');
-  // refreshToken long-lived (7d) stored in httpOnly cookie only
-  const refreshToken = await encrypt(sessionPayload, '7d'); // includes full payload for getSession()
+  // Génération parallèle des jetons JWT + récupération établissement pour une latence minimale
+  const [accessToken, refreshToken, school] = await Promise.all([
+    encrypt(sessionPayload, '15m'),
+    encrypt(sessionPayload, '7d'),
+    user.tenantId
+      ? prisma.school.findUnique({
+          where: { id: user.tenantId },
+          select: { name: true, type: true, gradingScale: true },
+        })
+      : Promise.resolve(null),
+  ]);
 
-  let schoolName: string | undefined = undefined;
-  let schoolType: string | undefined = undefined;
-  let gradingScale: number = 20;
-
-  if (user.tenantId) {
-    const school = await prisma.school.findUnique({
-      where: { id: user.tenantId },
-      select: { name: true, type: true, gradingScale: true }
-    });
-    if (school) {
-      schoolName = school.name;
-      schoolType = school.type;
-      gradingScale = school.gradingScale ?? 20;
-    }
-  }
+  const schoolName = school?.name;
+  const schoolType = school?.type;
+  const gradingScale = school?.gradingScale ?? 100;
 
   const gradingPolicy = getGradingPolicyBySchoolType(schoolType, gradingScale);
 
@@ -151,7 +158,8 @@ async function handleLogin(user: any) {
     path: '/',
   });
 
-  await prisma.auditLog.create({
+  // Journalisation asynchrone non bloquante (ne retarde pas la réponse d'authentification)
+  void prisma.auditLog.create({
     data: {
       tenantId: user.tenantId || 'SYSTEM',
       userId: user.id,
@@ -162,7 +170,7 @@ async function handleLogin(user: any) {
       entityId: user.id,
       description: `Connexion réussie de ${user.email}`,
     }
-  });
+  }).catch(() => {});
 
   return response;
 }

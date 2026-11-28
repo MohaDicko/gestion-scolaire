@@ -450,8 +450,11 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
           </div>
         )}
 
+        {/* ── LISERÉ IDENTITAIRE TANDEM / CFP-PAS EN HAUT DU HEADER ── */}
+        <div className="h-0.5 w-full bg-gradient-to-r from-[#064e3b] via-[#059669] to-[#d97706] shrink-0" />
+
         {/* ── TOP HEADER BAR ── */}
-        <header className="h-14 px-4 sm:px-6 bg-white/90 dark:bg-[#0D1829]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-[#1E3352] flex items-center justify-between gap-3 shrink-0 z-30">
+        <header className="h-14 px-4 sm:px-6 bg-white/95 dark:bg-[#0D1829]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-[#1E3352] shadow-[0_1px_3px_0_rgba(5,22,56,0.04)] flex items-center justify-between gap-3 shrink-0 z-30">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setSidebarOpen(true)}
