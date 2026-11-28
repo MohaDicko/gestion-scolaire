@@ -86,26 +86,35 @@ export default function LoginPage() {
       </div>
 
       {/* ── BANDEAU SUPÉRIEUR INSTITUTIONNEL ── */}
-      <header className="relative z-10 w-full border-b border-white/10 bg-[#070F1E]/80 backdrop-blur-md px-6 py-4">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-800 text-white flex items-center justify-center shadow-lg shadow-emerald-600/20 font-bold shrink-0">
-              <Sprout size={22} strokeWidth={2.2} />
+      <header className="relative z-10 w-full border-b border-white/10 bg-[#070F1E]/85 backdrop-blur-md px-6 py-3.5">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-full bg-white p-0.5 shadow-lg shadow-emerald-600/25 ring-2 ring-emerald-500/40 shrink-0 overflow-hidden flex items-center justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logos/cfppas_logo.png"
+                alt="Logo officiel CFP-PAS Gao"
+                className="w-full h-full object-contain rounded-full"
+              />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-white text-base tracking-tight">CFP-PAS GAO</span>
-                <span className="text-[10px] uppercase font-black px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                  Portail Officiel
+                <span className="font-display font-extrabold text-white text-base sm:text-lg tracking-tight">
+                  CFP-PAS GAO
+                </span>
+                <span className="text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  Portail Officiel • APC /100
                 </span>
               </div>
-              <p className="text-xs text-slate-300">Centre de Formation Professionnelle Agro-Pastorale • Gao (Mali)</p>
+              <p className="text-[11px] sm:text-xs text-slate-300 font-medium">
+                Centre de Formation Professionnelle pour la Promotion de l&apos;Agriculture au Sahel
+              </p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
             <PWAInstallPrompt variant="pill" />
-            <div className="hidden sm:flex items-center gap-4 text-xs text-slate-300">
+            <div className="hidden md:flex items-center gap-4 text-xs text-slate-300">
               <span className="flex items-center gap-1.5 text-emerald-400 font-medium">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 Portail Connecté
@@ -126,65 +135,65 @@ export default function LoginPage() {
           
           {/* CÔTÉ GAUCHE : IDENTITÉ DU CENTRE DE GAO */}
           <div className="lg:col-span-7 space-y-6 text-white text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-300 backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-semibold text-emerald-200 backdrop-blur-md">
               <Landmark size={14} className="text-emerald-400" />
               <span>RÉPUBLIQUE DU MALI • Un Peuple - Un But - Une Foi</span>
             </div>
 
             <div className="space-y-3">
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
-                Portail Numérique Officiel du CFP-PAS de Gao
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+                Excellence Agro-Pastorale au <span className="text-emerald-400">Sahel</span>
               </h1>
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal">
-                Plateforme officielle exclusive du Centre de Formation Professionnelle Agro-Pastorale. Pilotage académique, délibérations des jurys, bulletins de compétences et gestion comptable SYSCOHADA.
+                Plateforme numérique officielle du <strong className="text-white">CFP-PAS de Gao</strong> : pilotage pédagogique selon l&apos;Approche Par Compétences (APC /100), suivi des 163 apprenants, émargement vacataires et comptabilité SYSCOHADA.
               </p>
             </div>
 
             {/* 3 piliers officiels du centre de Gao */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-              <div className="bg-[#0D1829]/80 border border-[#1E3352] rounded-2xl p-4 backdrop-blur-md text-left">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+              <div className="bg-[#0D1829]/85 border border-emerald-500/20 hover:border-emerald-400/40 transition-colors rounded-2xl p-4 backdrop-blur-md text-left shadow-lg">
                 <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-2.5 font-bold">
                   🌾
                 </div>
-                <h4 className="text-xs font-bold text-white uppercase tracking-wider">Agro-Pastorale & BT</h4>
+                <h4 className="font-display text-xs font-bold text-white uppercase tracking-wider">Filières & Modules</h4>
                 <p className="text-[11px] text-slate-300 mt-1 leading-snug">
-                  1ère A, 2ème Élevage, 1ère & 2ème EA, BT2, Technicien d'Élevage.
+                  122 modules officiels • Entreprise Agricole (EA), Élevage, BT & Technicien.
                 </p>
               </div>
 
-              <div className="bg-[#0D1829]/80 border border-[#1E3352] rounded-2xl p-4 backdrop-blur-md text-left">
-                <div className="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center mb-2.5 font-bold">
+              <div className="bg-[#0D1829]/85 border border-[#1E3352] hover:border-emerald-400/40 transition-colors rounded-2xl p-4 backdrop-blur-md text-left shadow-lg">
+                <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-2.5 font-bold">
                   📝
                 </div>
-                <h4 className="text-xs font-bold text-white uppercase tracking-wider">Évaluations & Notes</h4>
+                <h4 className="font-display text-xs font-bold text-white uppercase tracking-wider">Régime APC (/100)</h4>
                 <p className="text-[11px] text-slate-300 mt-1 leading-snug">
-                  Sauvegarde locale anti-coupure et bulletins certifiés avec sceau.
+                  Moyenne (2×Pratique + 1×Synthèse)÷3 • Seuil 50/100 et relevés certifiés.
                 </p>
               </div>
 
-              <div className="bg-[#0D1829]/80 border border-[#1E3352] rounded-2xl p-4 backdrop-blur-md text-left">
-                <div className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center mb-2.5 font-bold">
+              <div className="bg-[#0D1829]/85 border border-[#1E3352] hover:border-emerald-400/40 transition-colors rounded-2xl p-4 backdrop-blur-md text-left shadow-lg">
+                <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center mb-2.5 font-bold">
                   💰
                 </div>
-                <h4 className="text-xs font-bold text-white uppercase tracking-wider">Caisse & Vacataires</h4>
+                <h4 className="font-display text-xs font-bold text-white uppercase tracking-wider">Caisse & Vacations</h4>
                 <p className="text-[11px] text-slate-300 mt-1 leading-snug">
-                  Reçus WhatsApp tuteurs (+223) et comptabilité SYSCOHADA.
+                  Vacataires 1 750 FCFA/h, reçus WhatsApp (+223) et SYSCOHADA.
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-slate-400 pt-1">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-slate-300 pt-1">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 size={14} className="text-emerald-400" />
                 Mode PWA Hors-Ligne
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 size={14} className="text-emerald-400" />
-                Horaires & Emplois du Temps
+                Grille 6j/7 (Lun–Sam)
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 size={14} className="text-emerald-400" />
-                Base 163 Apprenants Actifs
+                163 Apprenants • 21 Formateurs
               </span>
             </div>
           </div>
@@ -354,10 +363,10 @@ export default function LoginPage() {
       <footer className="relative z-10 w-full border-t border-white/10 bg-[#070F1E]/90 backdrop-blur-md py-4 px-6 text-center text-xs text-slate-400">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <div>
-            <span>© 2026 Centre de Formation Professionnelle Agro-Pastorale (CFP-PAS) • Gao, Mali</span>
+            <span>© 2026 CFP-PAS • Centre de Formation Professionnelle pour la Promotion de l&apos;Agriculture au Sahel • Gao</span>
           </div>
           <div className="flex items-center gap-4 text-slate-400">
-            <span>Quartier Château, Route de Bourem</span>
+            <span>B.P. 226 • Quartier Château Secteur III, Rue 363 Porte 54</span>
             <span>•</span>
             <span className="flex items-center gap-1 text-emerald-400">
               <Phone size={12} />

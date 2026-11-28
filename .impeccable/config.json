@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-11-28T16:57:09.484Z",
+        "reason": "pre-existing CSS rules: top-bar accents and timetable th column divider, not side-tab boxes"
+      }
+    ]
+  }
+}

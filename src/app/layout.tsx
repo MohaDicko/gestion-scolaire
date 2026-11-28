@@ -1,6 +1,20 @@
 import "./globals.css";
 import { ToastProvider } from "@/components/Toast";
 import { Metadata, Viewport } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   themeColor: "#047857",
@@ -11,8 +25,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: "CFP-PAS Gao • Portail Numérique Officiel",
-  description: "Portail officiel de gestion académique, pédagogique, financière et administrative du Centre de Formation Professionnelle Agro-Pastorale (CFP-PAS) de Gao (Mali).",
-  keywords: ["CFP-PAS", "Gao", "Agro-Pastorale", "Élevage", "Agriculture", "Formation Professionnelle", "Mali"],
+  description: "Portail officiel de gestion académique, pédagogique, financière et administrative du Centre de Formation Professionnelle pour la Promotion de l'Agriculture au Sahel (CFP-PAS) de Gao (Mali).",
+  keywords: ["CFP-PAS", "Gao", "Agro-Pastorale", "Agriculture au Sahel", "Élevage", "APC", "Mali"],
   authors: [{ name: "Direction Générale CFP-PAS Gao" }],
   appleWebApp: {
     capable: true,
@@ -20,8 +34,8 @@ export const metadata: Metadata = {
     title: "CFP-PAS Gao",
   },
   icons: {
-    icon: "/icon-192x192.png",
-    apple: "/icon-512x512.png",
+    icon: "/logos/cfppas_logo.png",
+    apple: "/logos/cfppas_logo.png",
   },
 };
 
@@ -31,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" suppressHydrationWarning>
+    <html lang="fr" className={`${inter.variable} ${jakarta.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'CFP-PAS Gao - Portail Officiel',
-    short_name: 'CFP-PAS',
-    description: 'Portail numérique officiel du Centre de Formation Professionnelle Agro-Pastorale (CFP-PAS) de Gao (Mali).',
+    name: 'CFP-PAS Gao • Agriculture au Sahel',
+    short_name: 'CFP-PAS Gao',
+    description: "Portail numérique officiel du Centre de Formation Professionnelle pour la Promotion de l'Agriculture au Sahel (CFP-PAS) de Gao (Mali).",
     start_url: '/',
     display: 'standalone',
     background_color: '#070F1E',

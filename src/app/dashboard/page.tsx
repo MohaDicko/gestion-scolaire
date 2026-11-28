@@ -119,8 +119,8 @@ export default function DashboardPage() {
     fetchStats();
   }, [fetchStats, router]);
 
-  const schoolDisplayName = 'Centre de Formation Professionnelle Agro-Pastorale (CFP-PAS) de Gao';
-  const activePolicy = getGradingPolicyBySchoolType('AGRO', 20);
+  const schoolDisplayName = 'Centre de Formation Professionnelle pour la Promotion de l\'Agriculture au Sahel (CFP-PAS) — Gao';
+  const activePolicy = getGradingPolicyBySchoolType('AGRO', 100);
 
   // Recouvrement
   const recouvrementRate = stats.invoicesTotal > 0
@@ -179,7 +179,7 @@ export default function DashboardPage() {
       title: 'Clôture de la pré-paie des formateurs vacataires',
       concerned: '21 vacataires • CFP-PAS de Gao',
       dueDate: 'Échéance fin de mois',
-      impact: '2 850 000 FCFA estimé',
+      impact: '2 850 000 FCFA • 1 750 FCFA/h',
       status: 'PENDING',
       statusLabel: 'En contrôle',
       href: '/payslips',
@@ -224,7 +224,7 @@ export default function DashboardPage() {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors shadow-xs shadow-emerald-600/20 cursor-pointer"
           >
             <Plus size={14} strokeWidth={2.5} />
-            <span>Nouvel élève</span>
+            <span>Nouvel apprenant</span>
           </button>
         </div>
       }
@@ -280,7 +280,7 @@ export default function DashboardPage() {
           >
             <div className="flex items-center justify-between gap-2 mb-3">
               <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                Élèves inscrits
+                Apprenants inscrits
               </span>
               <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                 <GraduationCap size={18} strokeWidth={2.1} />
@@ -288,7 +288,7 @@ export default function DashboardPage() {
             </div>
             <div>
               <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums">
-                {isLoading ? '...' : (stats.studentsCount || 131)}
+                {isLoading ? '...' : (stats.studentsCount || 163)}
               </div>
               <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800">
                 <span>{stats.classroomsCount || 3} filières agro-pastorales</span>

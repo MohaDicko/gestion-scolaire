@@ -311,22 +311,27 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
       {/* School Identity Header CFP-PAS Gao */}
       <div className="p-4 border-b border-slate-200/80 dark:border-[#1E3352] bg-white dark:bg-[#0D1829]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-800 text-white flex items-center justify-center font-bold shrink-0 shadow-md shadow-emerald-600/20">
-            <Sprout size={20} strokeWidth={2.2} />
+          <div className="w-11 h-11 rounded-full bg-white p-0.5 border border-emerald-500/30 shadow-sm shrink-0 overflow-hidden flex items-center justify-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logos/cfppas_logo.png"
+              alt="Logo CFP-PAS Gao"
+              className="w-full h-full object-contain rounded-full"
+            />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-xs font-black text-[#051638] dark:text-white truncate tracking-tight uppercase">
+            <div className="font-display text-xs font-extrabold text-[#051638] dark:text-white truncate tracking-tight uppercase">
               CFP-PAS de Gao
             </div>
             <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate font-medium">
-              Agro-Pastorale & Élevage
+              Agriculture au Sahel
             </div>
             <div className="flex items-center gap-1.5 mt-1">
               <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/50">
                 Gao • Mali
               </span>
               <span className="text-[9px] font-bold text-emerald-600 dark:text-emerald-400">
-                /20
+                APC /100
               </span>
             </div>
           </div>

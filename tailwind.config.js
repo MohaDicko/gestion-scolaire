@@ -11,21 +11,25 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: [
+          "var(--font-inter)",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
           "Roboto",
-          "Helvetica Neue",
-          "Arial",
+          "sans-serif"
+        ],
+        display: [
+          "var(--font-jakarta)",
+          "var(--font-inter)",
+          "-apple-system",
           "sans-serif"
         ],
         fiori: [
+          "var(--font-inter)",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
           "Roboto",
-          "Helvetica Neue",
-          "Arial",
           "sans-serif"
         ],
       },

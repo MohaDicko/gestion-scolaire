@@ -8,11 +8,17 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── TYPOGRAPHIE SYSTEME ENTERPRISE TANDEM (-apple-system / Segoe UI / Roboto) ─── */
-html, body, button, input, select, textarea, table, th, td, div, span, p, h1, h2, h3, h4, h5, h6 {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+/* ─── TYPOGRAPHIE OFFICIELLE CFP-PAS (Inter + Plus Jakarta Sans) ─── */
+html, body {
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-jakarta), var(--font-inter), -apple-system, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 body {
@@ -27,13 +33,12 @@ body {
 }
 
 .tabular-nums, table, th, td, [data-tabular] {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
 }
 
 .font-mono, code, kbd, samp {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 /* ─── LIGHT MODE TOKENS ─────────────────────────────────────────────────── */
