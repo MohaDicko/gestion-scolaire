@@ -145,7 +145,7 @@ export default function LoginPage() {
 
           <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.12]">
             Former les bâtisseurs <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#fbbf24] via-amber-300 to-[#34d399]">
+            <span className="text-amber-300">
               de l&apos;agriculture au Sahel.
             </span>
           </h1>
