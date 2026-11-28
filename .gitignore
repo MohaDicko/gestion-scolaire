@@ -36,3 +36,7 @@ Thumbs.db
 # Playwright & Testing artifacts
 test-results/
 playwright-report/
+
+# Generated PWA Service Worker (rebuilt automatically on `npm run build`)
+public/sw.js
+public/sw.js.map

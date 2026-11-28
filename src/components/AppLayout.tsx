@@ -305,13 +305,13 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
             : []),
         ];
 
-  /* ── SIDEBAR CONTENT ── */
+  /* ── SIDEBAR CONTENT (SIGNATURE TANDEM — VERT FORÊT SAHEL PROFOND) ── */
   const SidebarContent = () => (
-    <div className="flex flex-col h-full overflow-hidden bg-white dark:bg-[#0D1829] border-r border-slate-200/80 dark:border-[#1E3352]">
+    <div className="flex flex-col h-full overflow-hidden bg-gradient-to-b from-[#062E22] via-[#05261C] to-[#031A13] text-white border-r border-emerald-900/60 shadow-xl">
       {/* School Identity Header CFP-PAS Gao */}
-      <div className="p-4 border-b border-slate-200/80 dark:border-[#1E3352] bg-white dark:bg-[#0D1829]">
+      <div className="p-4 border-b border-white/10">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-full bg-white p-0.5 border border-emerald-500/30 shadow-sm shrink-0 overflow-hidden flex items-center justify-center">
+          <div className="w-11 h-11 rounded-full bg-white p-0.5 ring-2 ring-amber-400/70 shadow-lg shrink-0 overflow-hidden flex items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logos/cfppas_logo.png"
@@ -320,17 +320,17 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
             />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="font-display text-xs font-extrabold text-[#051638] dark:text-white truncate tracking-tight uppercase">
-              CFP-PAS de Gao
+            <div className="font-display text-sm font-extrabold text-white truncate tracking-tight">
+              CFP-PAS <span className="text-amber-400">GAO</span>
             </div>
-            <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate font-medium">
+            <div className="text-[10px] text-emerald-200/80 truncate font-medium tracking-wide uppercase">
               Agriculture au Sahel
             </div>
             <div className="flex items-center gap-1.5 mt-1">
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/50">
+              <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/30">
                 Gao • Mali
               </span>
-              <span className="text-[9px] font-bold text-emerald-600 dark:text-emerald-400">
+              <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
                 APC /100
               </span>
             </div>
@@ -339,13 +339,13 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
       </div>
 
       {/* Navigation Links */}
-      <nav aria-label="Navigation principale" className="flex-1 py-3.5 px-2.5 overflow-y-auto space-y-5">
+      <nav aria-label="Navigation principale" className="flex-1 py-4 px-3 overflow-y-auto space-y-5">
         {navSections.map(section => (
           <div key={section.title}>
-            <div className="px-2.5 pb-1.5 text-[10px] font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+            <div className="px-2.5 pb-1.5 text-[10px] font-bold text-emerald-300/60 uppercase tracking-widest">
               {section.title}
             </div>
-            <div className="space-y-0.5">
+            <div className="space-y-1">
               {section.items.map(item => {
                 const active = isActive(item.href);
                 return (
@@ -353,18 +353,18 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
                     key={item.href}
                     href={item.href}
                     onClick={() => setSidebarOpen(false)}
-                    className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
+                    className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all ${
                       active
-                        ? 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 font-bold border-l-2 border-emerald-600 shadow-xs'
-                        : 'text-[#5A7088] dark:text-slate-400 hover:text-[#051638] dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-[#132238]/60'
+                        ? 'bg-gradient-to-r from-[#059669] to-[#10b981] text-white font-semibold shadow-md shadow-emerald-950/40 ring-1 ring-white/15'
+                        : 'text-emerald-100/80 hover:text-white hover:bg-white/10'
                     }`}
                   >
-                    <span className={`shrink-0 ${active ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500'}`}>
+                    <span className={`shrink-0 ${active ? 'text-white' : 'text-emerald-300/75'}`}>
                       {item.icon}
                     </span>
                     <span className="flex-1 truncate">{item.label}</span>
                     {item.badge && (
-                      <span className="bg-emerald-600 text-white rounded-full text-[10px] font-bold px-1.5 py-0.2">
+                      <span className="bg-amber-500 text-white rounded-full text-[10px] font-extrabold min-w-[20px] h-5 px-1.5 inline-flex items-center justify-center shadow-sm">
                         {item.badge}
                       </span>
                     )}
@@ -380,16 +380,16 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
       <PWAInstallPrompt variant="sidebar" />
 
       {/* User Footer */}
-      <div className="p-3 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90">
+      <div className="p-3 border-t border-white/10 bg-[#031912]/80">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-slate-900 dark:bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white text-xs font-bold flex items-center justify-center shrink-0 ring-2 ring-white/20">
             {initials}
           </div>
           <div className="flex-1 min-w-0">
-            <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+            <div className="text-xs font-bold text-white truncate">
               {displayName}
             </div>
-            <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400 truncate">
+            <div className="text-[10px] font-semibold text-amber-300 truncate">
               {roleLabel}
             </div>
           </div>
@@ -397,9 +397,9 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
             onClick={handleLogout}
             title="Déconnexion"
             aria-label="Déconnexion"
-            className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-emerald-200/70 hover:text-white hover:bg-rose-500/25 transition-colors cursor-pointer"
           >
-            <LogOut size={15} strokeWidth={1.9} />
+            <LogOut size={15} strokeWidth={2} />
           </button>
         </div>
       </div>
@@ -516,12 +516,18 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
               </kbd>
             </button>
 
+            {/* Warm Amber Institutional Status Pill (style Tandem) */}
+            <div className="hidden xl:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200/90 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 text-xs font-bold shadow-2xs">
+              <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0" />
+              <span>2025-2026 • APC /100</span>
+            </div>
+
             {/* Live Connectivity Pill */}
             <div
-              className={`hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
+              className={`hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold border ${
                 isOffline
                   ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800'
-                  : 'bg-emerald-50 text-emerald-700 border-emerald-200/70 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50'
+                  : 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/50'
               }`}
               title={
                 isOffline
@@ -529,11 +535,26 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
                   : 'Connecté et synchronisé en temps réel'
               }
             >
-              <Wifi size={12} className={isOffline ? 'text-amber-500' : 'text-emerald-500'} />
+              <Wifi size={12} className={isOffline ? 'text-amber-500' : 'text-emerald-600'} />
               <span>{isOffline ? 'Hors-ligne' : 'En ligne'}</span>
             </div>
 
             {actions}
+
+            {/* User Badge & Déconnexion (style Tandem) */}
+            <div className="hidden md:flex items-center gap-2.5 pl-2 ml-1 border-l border-slate-200 dark:border-slate-800">
+              <div className="w-8 h-8 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0 shadow-sm">
+                {initials}
+              </div>
+              <div className="leading-tight hidden 2xl:block">
+                <div className="text-xs font-bold text-[#051638] dark:text-white truncate max-w-[130px]">
+                  {displayName}
+                </div>
+                <div className="text-[10px] font-semibold text-amber-600 dark:text-amber-400 truncate max-w-[130px]">
+                  {roleLabel}
+                </div>
+              </div>
+            </div>
 
             {/* Theme Toggle */}
             <button

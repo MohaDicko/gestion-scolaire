@@ -56,6 +56,24 @@ export default function RootLayout({
                 } else {
                   document.documentElement.classList.remove('dark');
                 }
+                if ('serviceWorker' in navigator && (location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+                  navigator.serviceWorker.getRegistrations().then(function(regs) {
+                    if (regs.length > 0) {
+                      Promise.all(regs.map(function(r) { return r.unregister(); })).then(function() {
+                        if ('caches' in window) {
+                          caches.keys().then(function(names) {
+                            return Promise.all(names.map(function(n) { return caches.delete(n); }));
+                          }).then(function() {
+                            if (!sessionStorage.getItem('sw_cleared_once')) {
+                              sessionStorage.setItem('sw_cleared_once', '1');
+                              location.reload();
+                            }
+                          });
+                        }
+                      });
+                    }
+                  });
+                }
               } catch (_) {}
             `,
           }}

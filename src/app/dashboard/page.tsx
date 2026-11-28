@@ -235,39 +235,40 @@ export default function DashboardPage() {
     >
       <div className="flex flex-col gap-6 max-w-7xl mx-auto w-full">
 
-        {/* ── 0. BANDEAU EXÉCUTIF DU PROFIL D'ÉTABLISSEMENT & BARÈME ── */}
-        <div className="bg-slate-900 dark:bg-slate-900 text-white rounded-2xl p-4 sm:p-5 border border-slate-800 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-start sm:items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
-              <Scale size={20} />
+        {/* ── 0. BANDEAU EXÉCUTIF SIGNATURE TANDEM (VERT FORÊT SAHEL + OR) ── */}
+        <div className="bg-gradient-to-r from-[#062E22] via-[#0A4A36] to-[#0E664B] text-white rounded-2xl p-5 sm:p-6 border border-emerald-700/40 shadow-lg shadow-emerald-950/15 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex items-start sm:items-center gap-4">
+            <div className="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 text-amber-300 flex items-center justify-center shrink-0 shadow-inner">
+              <Scale size={22} />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-300">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
                   {activePolicy.shortLabel}
                 </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                  Barème /{activePolicy.defaultScale}
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-400/20 text-emerald-100 border border-emerald-300/30">
+                  Barème /{activePolicy.defaultScale} • APC
                 </span>
               </div>
-              <p className="text-xs text-slate-300 mt-1">
-                Règle de calcul active : <strong className="text-white font-mono">{activePolicy.formulaLabel}</strong> • Découpage en {activePolicy.periodCount} {activePolicy.periodLabelPlural}
+              <p className="text-xs sm:text-sm text-emerald-50/90 mt-1">
+                Formule officielle : <strong className="text-white font-mono">{activePolicy.formulaLabel}</strong> • {activePolicy.periodCount} {activePolicy.periodLabelPlural}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 self-start md:self-auto">
+          <div className="flex items-center gap-2.5 self-start md:self-auto">
             <button
               type="button"
               onClick={() => router.push('/grades')}
-              className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-bold text-white transition-colors cursor-pointer"
             >
               Grille des notes (/{activePolicy.defaultScale})
             </button>
             <button
               type="button"
               onClick={() => router.push('/settings')}
-              className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white transition-colors shadow-xs shadow-emerald-600/20 cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-white hover:bg-amber-50 text-[#062E22] text-xs font-extrabold transition-colors shadow-md cursor-pointer"
             >
               Configurer barème
             </button>
@@ -454,26 +455,29 @@ export default function DashboardPage() {
                   </p>
                 </div>
 
-                {/* Filtres simples */}
-                <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg text-xs self-start sm:self-auto font-medium">
+                {/* Filtres pilules style Tandem */}
+                <div className="flex items-center gap-1 bg-slate-100/90 dark:bg-slate-800 p-1 rounded-xl text-xs self-start sm:self-auto font-semibold border border-slate-200/70 dark:border-slate-700">
                   <button
                     type="button"
                     onClick={() => setActiveTab('all')}
-                    className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
                       activeTab === 'all'
-                        ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-2xs font-semibold'
+                        ? 'bg-[#062E22] text-white shadow-sm font-bold'
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
                     }`}
                   >
-                    Tous ({dossiersList.length})
+                    <span>Tous</span>
+                    <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${activeTab === 'all' ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`}>
+                      {dossiersList.length}
+                    </span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setActiveTab('critical')}
-                    className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                       activeTab === 'critical'
-                        ? 'bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 shadow-2xs font-semibold'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                        ? 'bg-rose-600 text-white shadow-sm font-bold'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-rose-600'
                     }`}
                   >
                     Urgents
@@ -481,10 +485,10 @@ export default function DashboardPage() {
                   <button
                     type="button"
                     onClick={() => setActiveTab('pending')}
-                    className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                       activeTab === 'pending'
-                        ? 'bg-white dark:bg-slate-700 text-amber-600 dark:text-amber-400 shadow-2xs font-semibold'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                        ? 'bg-amber-500 text-white shadow-sm font-bold'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-amber-600'
                     }`}
                   >
                     En attente
@@ -554,7 +558,7 @@ export default function DashboardPage() {
                           <button
                             type="button"
                             onClick={() => router.push(item.href)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-xs shadow-emerald-600/20 transition-all cursor-pointer"
                           >
                             <span>{item.actionText}</span>
                             <ChevronRight size={13} />
@@ -688,9 +692,9 @@ export default function DashboardPage() {
                         {row.pct}%
                       </span>
                     </div>
-                    <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div className="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-emerald-600 transition-all duration-300"
+                        className="h-full rounded-full bg-gradient-to-r from-[#059669] via-[#10b981] to-[#34d399] transition-all duration-500"
                         style={{ width: `${row.pct}%` }}
                       />
                     </div>

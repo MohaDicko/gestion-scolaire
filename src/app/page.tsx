@@ -139,9 +139,11 @@ export default function LoginPage() {
         {/* Côté Gauche (7 colonnes) : Message Fondateur & Piliers CFP-PAS */}
         <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-600/25 border border-emerald-400/40 text-emerald-200 text-xs font-semibold tracking-wide backdrop-blur-md shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
             <span>Portail Officiel • Régime APC /100</span>
           </div>
+
+          <div className="w-12 h-1 bg-amber-400 rounded-full mx-auto lg:mx-0" />
 
           <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.12]">
             Former les bâtisseurs <br />
@@ -206,7 +208,10 @@ export default function LoginPage() {
 
         {/* Côté Droit (5 colonnes) : Carte de Connexion Flottante Tandem */}
         <div className="lg:col-span-5 w-full max-w-md mx-auto">
-          <div className="bg-white/95 dark:bg-[#071D15]/95 backdrop-blur-2xl rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.40)] border border-white/30 dark:border-emerald-900/60 p-6 sm:p-8 text-[#051638] dark:text-slate-100">
+          <div className="relative overflow-hidden bg-white/95 dark:bg-[#071D15]/95 backdrop-blur-2xl rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.40)] border border-white/30 dark:border-emerald-900/60 p-6 sm:p-8 text-[#051638] dark:text-slate-100">
+            {/* Ruban géométrique d'angle signature Tandem (Ambre / Émeraude) */}
+            <div aria-hidden="true" className="pointer-events-none absolute -top-10 -right-10 w-24 h-24 rotate-45 bg-gradient-to-br from-amber-400 to-amber-500 opacity-90 shadow-md" />
+            <div aria-hidden="true" className="pointer-events-none absolute top-0 right-10 w-10 h-10 -rotate-45 bg-emerald-600/15" />
 
             {/* Logo officiel CFP-PAS centré sur la carte */}
             <div className="text-center pb-4 border-b border-slate-100 dark:border-emerald-900/50">
