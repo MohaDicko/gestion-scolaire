@@ -41,6 +41,7 @@ export default function DashboardPage() {
   const toast = useToast();
   const [isLoading, setIsLoading] = useState(true);
   const [greeting, setGreeting] = useState('Bonjour');
+  const [currentDateFormatted, setCurrentDateFormatted] = useState('');
   const [activeTab, setActiveTab] = useState<WorklistTab>('all');
   const [stats, setStats] = useState({
     studentsCount: 131,
@@ -64,10 +65,20 @@ export default function DashboardPage() {
   } | null>(null);
 
   useEffect(() => {
-    const hour = new Date().getHours();
+    const now = new Date();
+    const hour = now.getHours();
     if (hour < 12) setGreeting('Bonjour');
     else if (hour < 18) setGreeting('Bon après-midi');
     else setGreeting('Bonsoir');
+
+    setCurrentDateFormatted(
+      now.toLocaleDateString('fr-FR', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      })
+    );
 
     try {
       const s = localStorage.getItem('auth_user');
@@ -197,17 +208,10 @@ export default function DashboardPage() {
     return true;
   });
 
-  const currentDateFormatted = new Date().toLocaleDateString('fr-FR', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  });
-
   return (
     <AppLayout
       title="Tableau de bord"
-      subtitle={`${greeting}${user?.firstName ? `, ${user.firstName}` : ''} • ${schoolDisplayName} — ${currentDateFormatted}`}
+      subtitle={`${greeting}${user?.firstName ? `, ${user.firstName}` : ''} • ${schoolDisplayName}${currentDateFormatted ? ` — ${currentDateFormatted}` : ''}`}
       actions={
         <div className="flex items-center gap-2">
           <button
