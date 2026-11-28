@@ -1,4 +1,8 @@
 import withSerwistInit from "@serwist/next";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const withSerwist = withSerwistInit({
   swSrc: "src/app/sw.ts",
@@ -9,7 +13,7 @@ const withSerwist = withSerwistInit({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  // output: 'standalone', // Désactivé temporairement pour test local
+  outputFileTracingRoot: __dirname,
   images: {
     domains: [],
   },

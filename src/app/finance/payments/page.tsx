@@ -337,15 +337,15 @@ export default function FinancePaymentsPage() {
                                         key={s.id} 
                                         type="button"
                                         onClick={() => selectStudent(s)}
-                                        className="w-full p-4 text-left hover:bg-blue-50 cursor-pointer flex items-center gap-3 border-b border-slate-50 last:border-0 transition-colors"
+                                        className="w-full p-4 text-left hover:bg-emerald-50/80 cursor-pointer flex items-center gap-3 border-b border-slate-50 last:border-0 transition-colors"
                                         aria-label={`Sélectionner ${s.firstName} ${s.lastName}`}
                                     >
-                                        <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold">
+                                        <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold">
                                             {s.firstName[0]}{s.lastName[0]}
                                         </div>
                                         <div>
-                                            <div className="text-sm font-bold text-slate-900">{s.firstName} {s.lastName}</div>
-                                            <div className="text-[10px] text-slate-500">{s.studentNumber} — {s.classroom?.name}</div>
+                                             <div className="text-sm font-bold text-slate-900">{s.firstName} {s.lastName}</div>
+                                             <div className="text-[10px] text-slate-500">{s.studentNumber} — {s.classroom?.name}</div>
                                         </div>
                                         <ArrowRight className="ml-auto text-slate-300" size={14} />
                                     </button>
@@ -410,7 +410,7 @@ export default function FinancePaymentsPage() {
                                             ) : (
                                                 invoices.map(invoice => (
                                                     <tr key={invoice.id} className="hover:bg-slate-50 transition-colors">
-                                                        <td className="p-4 text-xs font-mono font-bold text-blue-600">{invoice.invoiceNumber}</td>
+                                                        <td className="p-4 text-xs font-mono font-bold text-emerald-700">{invoice.invoiceNumber}</td>
                                                         <td className="p-4 text-sm font-semibold text-slate-700">{invoice.title}</td>
                                                         <td className="p-4 text-right font-black text-slate-900">{invoice.amount.toLocaleString()} XOF</td>
                                                         <td className="p-4">
@@ -426,7 +426,7 @@ export default function FinancePaymentsPage() {
                                                                  {invoice.status !== 'PAID' && (
                                                                      <button 
                                                                          onClick={() => setPaymentForm({ ...paymentForm, invoiceId: invoice.id, amount: invoice.amount })}
-                                                                         className="text-blue-600 hover:text-blue-800 font-bold text-xs flex items-center gap-1"
+                                                                         className="text-emerald-700 hover:text-emerald-800 font-bold text-xs flex items-center gap-1"
                                                                      >
                                                                          Régler <ArrowRight size={14} />
                                                                      </button>
@@ -473,7 +473,7 @@ export default function FinancePaymentsPage() {
                             {/* New Payment Form */}
                             <div className="card shadow-sm p-8 bg-white rounded-2xl border border-slate-100">
                                 <h3 className="text-sm font-black text-slate-500 uppercase tracking-widest mb-6 flex items-center gap-2">
-                                    <Wallet size={18} className="text-blue-600" /> Enregistrer un Versement
+                                    <Wallet size={18} className="text-emerald-600" /> Enregistrer un Versement
                                 </h3>
                                 <form onSubmit={handlePayment} className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div className="space-y-2">
@@ -495,7 +495,7 @@ export default function FinancePaymentsPage() {
                                             <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                                             <input 
                                                 type="number"
-                                                className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-black text-lg outline-none focus:ring-2 focus:ring-blue-500/20"
+                                                className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-black text-lg outline-none focus:ring-2 focus:ring-emerald-500/20"
                                                 placeholder="0.00"
                                                 value={paymentForm.amount || ''}
                                                 onChange={(e) => setPaymentForm({ ...paymentForm, amount: parseFloat(e.target.value) })}
@@ -530,7 +530,7 @@ export default function FinancePaymentsPage() {
                                         <button 
                                             type="submit"
                                             disabled={isSaving}
-                                            className="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black uppercase tracking-widest shadow-lg shadow-blue-600/20 transition-all flex items-center justify-center gap-2"
+                                            className="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black uppercase tracking-widest shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                                         >
                                             {isSaving ? <Loader2 size={20} className="animate-spin" /> : <CheckCircle2 size={20} />}
                                             Valider le Règlement et Imprimer le Reçu

@@ -119,7 +119,6 @@ export default function DashboardPage() {
     fetchStats();
   }, [fetchStats, router]);
 
-  const isHealth = false;
   const schoolDisplayName = 'Centre de Formation Professionnelle Agro-Pastorale (CFP-PAS) de Gao';
   const activePolicy = getGradingPolicyBySchoolType('AGRO', 20);
 
@@ -129,66 +128,7 @@ export default function DashboardPage() {
     : 85;
   const resteARecouvrer = Math.max(0, stats.invoicesTotal - stats.invoicesPaid);
 
-  // Dossiers d'arbitrage (Adaptatifs selon Santé vs Général/Agro)
-  const healthDossiersList: DossierItem[] = [
-    {
-      id: 'd1',
-      refCode: 'DOS-STG-012',
-      category: 'PEDAGOGY',
-      title: 'Validation des carnets de stage clinique (MSP)',
-      concerned: 'Promotion IDE 1 • Hôpital Point G & Gabriel Touré',
-      dueDate: 'Échéance dans 48h',
-      impact: '38 carnets cliniques',
-      status: 'CRITICAL',
-      statusLabel: 'Visa Requis',
-      href: '/attendance',
-      actionText: 'Valider',
-      icon: UserCheck,
-    },
-    {
-      id: 'd2',
-      refCode: 'DOS-FAC-044',
-      category: 'FINANCE',
-      title: 'Échéances de scolarité & matériel de soins',
-      concerned: '14 étudiantes • Filière Sages-Femmes (SF)',
-      dueDate: 'Échu depuis 3 jours',
-      impact: '1 250 000 FCFA',
-      status: 'PENDING',
-      statusLabel: 'En attente',
-      href: '/invoices',
-      actionText: 'Relancer',
-      icon: Receipt,
-    },
-    {
-      id: 'd3',
-      refCode: 'DOS-RH-009',
-      category: 'RH',
-      title: 'Demande d\'absence pour garde médicale',
-      concerned: 'Dr. Coulibaly — Médecin Formateur',
-      dueDate: 'Période : 25 au 27 Oct.',
-      impact: 'Garde Hôpital de Kati',
-      status: 'PENDING',
-      statusLabel: 'À arbitrer',
-      href: '/hr/leaves',
-      actionText: 'Examiner',
-      icon: Clock,
-    },
-    {
-      id: 'd4',
-      refCode: 'DOS-EXAM-S1',
-      category: 'ACADEMIC',
-      title: 'Clôture des notes de partiels du Semestre 1',
-      concerned: 'Filière Laboratoire & Biologie Médicale',
-      dueDate: 'Délibération imminente',
-      impact: 'Barème /20 • Note éliminatoire <10',
-      status: 'READY',
-      statusLabel: 'Prêt',
-      href: '/grades',
-      actionText: 'Vérifier',
-      icon: FileCheck2,
-    },
-  ];
-
+  // Dossiers d'arbitrage institutionnels CFP-PAS Gao
   const agroDossiersList: DossierItem[] = [
     {
       id: 'd1',
@@ -281,7 +221,7 @@ export default function DashboardPage() {
           <button
             type="button"
             onClick={() => router.push('/students/enroll')}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors shadow-xs shadow-emerald-600/20 cursor-pointer"
           >
             <Plus size={14} strokeWidth={2.5} />
             <span>Nouvel élève</span>
@@ -294,12 +234,12 @@ export default function DashboardPage() {
         {/* ── 0. BANDEAU EXÉCUTIF DU PROFIL D'ÉTABLISSEMENT & BARÈME ── */}
         <div className="bg-slate-900 dark:bg-slate-900 text-white rounded-2xl p-4 sm:p-5 border border-slate-800 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
               <Scale size={20} />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-blue-300">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-300">
                   {activePolicy.shortLabel}
                 </span>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
@@ -323,7 +263,7 @@ export default function DashboardPage() {
             <button
               type="button"
               onClick={() => router.push('/settings')}
-              className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white transition-colors shadow-xs shadow-emerald-600/20 cursor-pointer"
             >
               Configurer barème
             </button>
@@ -336,13 +276,13 @@ export default function DashboardPage() {
           {/* Carte 1: Effectif */}
           <div
             onClick={() => router.push('/students')}
-            className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-xs hover:shadow-md hover:border-blue-500/40 dark:hover:border-blue-500/40 transition-all cursor-pointer flex flex-col justify-between group"
+            className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-xs hover:shadow-md hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-all cursor-pointer flex flex-col justify-between group"
           >
             <div className="flex items-center justify-between gap-2 mb-3">
               <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                 Élèves inscrits
               </span>
-              <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                 <GraduationCap size={18} strokeWidth={2.1} />
               </div>
             </div>
@@ -351,7 +291,7 @@ export default function DashboardPage() {
                 {isLoading ? '...' : (stats.studentsCount || 131)}
               </div>
               <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800">
-                <span>{isHealth ? 'Promotions IDE, SF, TLB' : `${stats.classroomsCount || 3} filières actives`}</span>
+                <span>{stats.classroomsCount || 3} filières agro-pastorales</span>
                 <span className="inline-flex items-center gap-0.5 text-emerald-600 dark:text-emerald-400 font-bold">
                   <ArrowUpRight size={12} />
                   +12%
@@ -418,11 +358,11 @@ export default function DashboardPage() {
           {/* Carte 4: Formateurs & Enseignants */}
           <div
             onClick={() => router.push('/employees')}
-            className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-xs hover:shadow-md hover:border-slate-400 dark:hover:border-slate-600 transition-all cursor-pointer flex flex-col justify-between group"
+            className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-xs hover:shadow-md hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-all cursor-pointer flex flex-col justify-between group"
           >
             <div className="flex items-center justify-between gap-2 mb-3">
               <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                {isHealth ? 'Médecins & Formateurs' : 'Personnel & Formateurs'}
+                Personnel & Formateurs
               </span>
               <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                 <Briefcase size={18} strokeWidth={2.1} />
@@ -465,10 +405,10 @@ export default function DashboardPage() {
                   key={action.href}
                   type="button"
                   onClick={() => router.push(action.href)}
-                  className="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-3 text-left hover:border-blue-500 dark:hover:border-blue-500 hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors shadow-2xs group cursor-pointer flex flex-col justify-between"
+                  className="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 p-3 text-left hover:border-emerald-500 dark:hover:border-emerald-500 hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors shadow-2xs group cursor-pointer flex flex-col justify-between"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center group-hover:text-blue-600 group-hover:bg-blue-50 dark:group-hover:bg-blue-950/50 transition-colors">
+                    <span className="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center group-hover:text-emerald-600 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-950/50 transition-colors">
                       <ActionIcon size={16} strokeWidth={2} />
                     </span>
                     <ChevronRight size={14} className="text-slate-300 dark:text-slate-600 group-hover:text-slate-600 dark:group-hover:text-slate-300 transition-colors" />
@@ -627,7 +567,7 @@ export default function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => router.push('/invoices')}
-                  className="font-medium text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer"
+                  className="font-medium text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   Voir tous les dossiers
                   <ArrowRight size={12} />
@@ -655,7 +595,7 @@ export default function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => router.push('/timetable')}
-                  className="text-xs text-blue-600 dark:text-blue-400 font-semibold hover:underline"
+                  className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold hover:underline"
                 >
                   Voir planning
                 </button>
@@ -663,35 +603,35 @@ export default function DashboardPage() {
 
               <div className="space-y-3">
                 <div className="flex items-start gap-3 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                  <div className="w-1.5 h-10 rounded-full bg-blue-600 shrink-0 mt-0.5" />
+                  <div className="w-1.5 h-10 rounded-full bg-emerald-600 shrink-0 mt-0.5" />
                   <div className="flex-1 min-w-0 text-xs">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-slate-900 dark:text-white truncate">
-                        {isHealth ? 'Soins Infirmiers Fondamentaux' : 'Électromécanique & Maintenance'}
+                        Machinisme & Électromécanique
                       </span>
-                      <span className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 tabular-nums">
+                      <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">
                         08:00 - 10:00
                       </span>
                     </div>
                     <div className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5">
-                      {isHealth ? 'Salle 2 • Promotion IDE 1' : 'Atelier 1 • 1ère Année TE'}
+                      Atelier Central • 1ère Année TE
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                  <div className="w-1.5 h-10 rounded-full bg-emerald-600 shrink-0 mt-0.5" />
+                  <div className="w-1.5 h-10 rounded-full bg-emerald-700 shrink-0 mt-0.5" />
                   <div className="flex-1 min-w-0 text-xs">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-slate-900 dark:text-white truncate">
-                        {isHealth ? 'Obstétrique & Santé Maternelle' : 'Agro-pastoral & Élevage'}
+                        Agro-pastoral & Élevage Sahélien
                       </span>
                       <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">
                         10:15 - 12:15
                       </span>
                     </div>
                     <div className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5">
-                      {isHealth ? 'Amphi B • Promotion SF 1' : 'Salle 4 • 2ème Année EA'}
+                      Hangar Pédagogique • 2ème Année EA
                     </div>
                   </div>
                 </div>
@@ -701,14 +641,14 @@ export default function DashboardPage() {
                   <div className="flex-1 min-w-0 text-xs">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-slate-900 dark:text-white truncate">
-                        {isHealth ? 'Biologie & Hématologie Clinique' : 'Gestion d\'Exploitation & Normes'}
+                        Gestion d'Exploitation & Normes
                       </span>
                       <span className="text-[11px] font-semibold text-slate-500 tabular-nums">
                         14:30 - 16:30
                       </span>
                     </div>
                     <div className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5">
-                      {isHealth ? 'Laboratoire • TLB 1' : 'Salle 1 • Filière EA'}
+                      Salle Polyvalente • Filière EA
                     </div>
                   </div>
                 </div>
@@ -730,15 +670,11 @@ export default function DashboardPage() {
               </div>
 
               <div className="space-y-4">
-                {(isHealth ? [
-                  { name: "Infirmiers Diplômés d'État (IDE)", current: 38, total: 45, pct: 84 },
-                  { name: "Sages-Femmes d'État (SF)", current: 30, total: 35, pct: 86 },
-                  { name: "Techniciens de Laboratoire (TLB)", current: 24, total: 30, pct: 80 },
-                ] : [
+                {[
                   { name: 'Transformation Agro (TE 1)', current: 48, total: 52, pct: 92 },
                   { name: 'Élevage & Agri (EA 1)', current: 37, total: 44, pct: 84 },
                   { name: 'Spécialisation Élevage (EA 2)', current: 28, total: 35, pct: 79 },
-                ]).map((row, idx) => (
+                ].map((row, idx) => (
                   <div key={idx} className="space-y-1.5 text-xs">
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-slate-800 dark:text-slate-200 truncate">
@@ -750,7 +686,7 @@ export default function DashboardPage() {
                     </div>
                     <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-blue-600 transition-all duration-300"
+                        className="h-full rounded-full bg-emerald-600 transition-all duration-300"
                         style={{ width: `${row.pct}%` }}
                       />
                     </div>
