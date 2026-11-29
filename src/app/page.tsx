@@ -85,17 +85,17 @@ export default function LoginPage() {
   return (
     <div className="relative min-h-screen w-full flex flex-col justify-between overflow-x-hidden bg-[#02120c] text-white font-sans selection:bg-emerald-600 selection:text-white">
 
-      {/* ── ARRIÈRE-PLAN UNIFIÉ : PHOTO CAMPUS CFP-PAS & DÉGRADÉ CINÉMATIQUE ── */}
+      {/* ── ARRIÈRE-PLAN UNIFIÉ : PHOTO ÉDITORIALE SAHEL & DÉGRADÉ CINÉMATIQUE ── */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/school-campus.jpg"
-          alt="Campus du CFP-PAS de Gao"
-          className="w-full h-full object-cover object-center scale-105 filter contrast-105 brightness-75 transition-transform duration-1000 ease-out"
+          src="/images/cfppas-login-bg.jpg"
+          alt="Agriculture et Campus Agro-Pastoral du CFP-PAS de Gao au Sahel"
+          className="w-full h-full object-cover object-center scale-105 filter contrast-105 brightness-90 transition-transform duration-1000 ease-out"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#02120c]/95 via-[#031f15]/88 to-[#052e1e]/92" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(16,185,129,0.20),transparent_55%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(217,119,6,0.16),transparent_60%)]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#02120c]/88 via-[#031f15]/74 to-[#052e1e]/80" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(16,185,129,0.18),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(245,158,11,0.16),transparent_60%)]" />
       </div>
 
       {/* ── LISERÉ SUPÉRIEUR INSTITUTIONNEL SIGNATURE TANDEM (4 COULEURS SAHEL) ── */}
