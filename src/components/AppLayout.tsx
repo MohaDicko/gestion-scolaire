@@ -342,7 +342,7 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
       <nav aria-label="Navigation principale" className="flex-1 py-4 px-3 overflow-y-auto space-y-5">
         {navSections.map(section => (
           <div key={section.title}>
-            <div className="px-2.5 pb-1.5 text-[10px] font-bold text-emerald-300/60 uppercase tracking-widest">
+            <div className="px-3 pb-2 text-[10.5px] font-semibold text-emerald-300/65 uppercase tracking-[0.12em]">
               {section.title}
             </div>
             <div className="space-y-1">
@@ -353,18 +353,18 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
                     key={item.href}
                     href={item.href}
                     onClick={() => setSidebarOpen(false)}
-                    className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all ${
+                    className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] leading-snug tracking-[-0.01em] transition-all ${
                       active
                         ? 'bg-gradient-to-r from-[#059669] to-[#10b981] text-white font-semibold shadow-md shadow-emerald-950/40 ring-1 ring-white/15'
-                        : 'text-emerald-100/80 hover:text-white hover:bg-white/10'
+                        : 'text-emerald-50/85 font-medium hover:text-white hover:bg-white/10'
                     }`}
                   >
-                    <span className={`shrink-0 ${active ? 'text-white' : 'text-emerald-300/75'}`}>
+                    <span className={`shrink-0 ${active ? 'text-white' : 'text-emerald-300/80'}`}>
                       {item.icon}
                     </span>
                     <span className="flex-1 truncate">{item.label}</span>
                     {item.badge && (
-                      <span className="bg-amber-500 text-white rounded-full text-[10px] font-extrabold min-w-[20px] h-5 px-1.5 inline-flex items-center justify-center shadow-sm">
+                      <span className="bg-amber-500 text-white rounded-full text-[11px] font-bold min-w-[22px] h-5 px-1.5 inline-flex items-center justify-center shadow-sm">
                         {item.badge}
                       </span>
                     )}
