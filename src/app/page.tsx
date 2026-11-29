@@ -340,7 +340,7 @@ export default function LoginPage() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleQuickLogin('compta@cfppas-gao.ml', 'admin123')}
+                    onClick={() => handleQuickLogin('compta@cfppas-gao.ml', 'Demo2026!')}
                     className="px-2.5 py-1.5 bg-slate-50 hover:bg-emerald-50 dark:bg-slate-900/60 dark:hover:bg-emerald-950/50 border border-slate-200 dark:border-emerald-900/50 rounded-lg text-[#051638] dark:text-slate-200 text-left transition flex items-center justify-between group cursor-pointer"
                   >
                     <span className="font-medium">Comptabilité</span>
@@ -348,7 +348,7 @@ export default function LoginPage() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleQuickLogin('prof@cfppas-gao.ml', 'admin123')}
+                    onClick={() => handleQuickLogin('prof@cfppas-gao.ml', 'Demo2026!')}
                     className="px-2.5 py-1.5 bg-slate-50 hover:bg-emerald-50 dark:bg-slate-900/60 dark:hover:bg-emerald-950/50 border border-slate-200 dark:border-emerald-900/50 rounded-lg text-[#051638] dark:text-slate-200 text-left transition flex items-center justify-between group cursor-pointer"
                   >
                     <span className="font-medium">Formateur</span>
