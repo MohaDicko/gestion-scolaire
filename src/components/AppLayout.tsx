@@ -124,6 +124,11 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+
+  useEffect(() => {
+    setPendingHref(null);
+  }, [pathname]);
   const [user, setUser] = useState<{
     firstName?: string;
     lastName?: string;
@@ -220,11 +225,24 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
         setUser(parsed);
         if (parsed.schoolType) setSchoolType(parsed.schoolType);
       }
+      // Cache sessionStorage 10 min pour éviter un appel Supabase sur chaque changement d'onglet
+      const cachedCfgRaw = sessionStorage.getItem('cfppas_school_cfg');
+      if (cachedCfgRaw) {
+        const cached = JSON.parse(cachedCfgRaw);
+        if (cached && Date.now() - cached.ts < 10 * 60 * 1000 && cached.data) {
+          if (cached.data.primaryColor || cached.data.name) setBranding(cached.data);
+          if (cached.data.type) setSchoolType(cached.data.type);
+          return;
+        }
+      }
       fetch('/api/school/config')
         .then(r => r.json())
         .then(d => {
           if (d && (d.primaryColor || d.name)) setBranding(d);
           if (d?.type) setSchoolType(d.type);
+          try {
+            sessionStorage.setItem('cfppas_school_cfg', JSON.stringify({ ts: Date.now(), data: d }));
+          } catch {}
         })
         .catch(() => {});
     } catch {}
@@ -362,13 +380,18 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
             )}
             <div className="space-y-1">
               {section.items.map(item => {
-                const active = isActive(item.href);
+                const active = pendingHref ? pendingHref === item.href : isActive(item.href);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
+                    prefetch={true}
+                    onMouseEnter={() => router.prefetch(item.href)}
                     title={collapsed ? item.label : undefined}
-                    onClick={() => setSidebarOpen(false)}
+                    onClick={() => {
+                      if (item.href !== pathname) setPendingHref(item.href);
+                      setSidebarOpen(false);
+                    }}
                     className={`flex items-center rounded-xl text-[13.5px] leading-snug tracking-[-0.01em] transition-all ${
                       collapsed ? 'justify-center p-2.5' : 'gap-3 px-3.5 py-2.5'
                     } ${
@@ -487,8 +510,12 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
           </div>
         )}
 
-        {/* ── LISERÉ IDENTITAIRE TANDEM / CFP-PAS EN HAUT DU HEADER ── */}
-        <div className="h-0.5 w-full bg-gradient-to-r from-[#064e3b] via-[#059669] to-[#d97706] shrink-0" />
+        {/* ── LISERÉ IDENTITAIRE + BARRE DE PROGRESSION INSTANTANÉE ── */}
+        <div className="relative h-0.5 w-full bg-gradient-to-r from-[#064e3b] via-[#059669] to-[#d97706] shrink-0 overflow-hidden">
+          {pendingHref && (
+            <div className="absolute inset-0 bg-gradient-to-r from-amber-300 via-white to-amber-300 animate-pulse" />
+          )}
+        </div>
 
         {/* ── TOP HEADER BAR ── */}
         <header className="h-14 px-4 sm:px-6 bg-white/95 dark:bg-[#0D1829]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-[#1E3352] shadow-[0_1px_3px_0_rgba(5,22,56,0.04)] flex items-center justify-between gap-3 shrink-0 z-30">

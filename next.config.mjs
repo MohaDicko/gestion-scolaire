@@ -65,20 +65,13 @@ const nextConfig = {
           { key: 'Content-Security-Policy', value: cspDirectives.join('; ') },
         ],
       },
-      // Cache static assets aggressively ONLY in production (dev chunks have no content hash)
+      // Cache static assets aggressively ONLY in production (dev chunks use lightweight ETag revalidation)
       ...(isDev
         ? [
             {
-              source: '/((?!_next/static|_next/image|favicon.ico|images|logos|api).*)',
-              headers: [
-                { key: 'Cache-Control', value: 'no-store, must-revalidate' },
-                { key: 'Clear-Site-Data', value: '"cache"' },
-              ],
-            },
-            {
               source: '/_next/static/(.*)',
               headers: [
-                { key: 'Cache-Control', value: 'no-store, must-revalidate' },
+                { key: 'Cache-Control', value: 'no-cache, must-revalidate' },
               ],
             },
           ]
