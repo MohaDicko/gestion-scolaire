@@ -386,7 +386,6 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
                     key={item.href}
                     href={item.href}
                     prefetch={true}
-                    onMouseEnter={() => router.prefetch(item.href)}
                     title={collapsed ? item.label : undefined}
                     onClick={() => {
                       if (item.href !== pathname) setPendingHref(item.href);
