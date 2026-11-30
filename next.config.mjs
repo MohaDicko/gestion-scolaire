@@ -69,6 +69,13 @@ const nextConfig = {
       ...(isDev
         ? [
             {
+              source: '/((?!_next/static|_next/image|favicon.ico|images|logos|api).*)',
+              headers: [
+                { key: 'Cache-Control', value: 'no-store, must-revalidate' },
+                { key: 'Clear-Site-Data', value: '"cache"' },
+              ],
+            },
+            {
               source: '/_next/static/(.*)',
               headers: [
                 { key: 'Cache-Control', value: 'no-store, must-revalidate' },
