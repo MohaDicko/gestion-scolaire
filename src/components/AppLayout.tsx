@@ -180,7 +180,8 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
     window.addEventListener('offline', handleOffline);
 
     if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-      if (process.env.NODE_ENV === 'development') {
+      const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      if (process.env.NODE_ENV === 'development' || isLocalhost) {
         navigator.serviceWorker.getRegistrations().then(regs => {
           for (const r of regs) r.unregister();
         }).catch(() => {});
@@ -190,7 +191,7 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
           }).catch(() => {});
         }
       } else {
-        // Enregistrement automatique du Service Worker en production
+        // Enregistrement automatique du Service Worker uniquement en production distante (Vercel)
         navigator.serviceWorker.register('/sw.js').catch(err => {
           console.warn('[PWA] Service worker registration failed:', err);
         });

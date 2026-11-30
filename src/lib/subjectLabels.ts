@@ -116,7 +116,10 @@ export function cleanModuleDisplayName(
     }
   }
 
-  return cleaned.replace(/\s{2,}/g, ' ').trim();
+  return cleaned
+    .replace(/\s+\.$/, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
 }
 
 export function resolveSubjectLabel(
