@@ -160,7 +160,7 @@ export default function DashboardPage() {
       id: 'd1',
       refCode: 'DOS-FAC-042',
       category: 'FINANCE',
-      title: 'Échéance de scolarité 1er trimestre non soldée',
+      title: 'Échéance de frais de formation non soldée',
       concerned: '12 apprenants • 1ère Année TE',
       dueDate: 'Échu depuis 5 jours',
       impact: '900 000 FCFA',
@@ -186,15 +186,15 @@ export default function DashboardPage() {
     },
     {
       id: 'd3',
-      refCode: 'DOS-PED-T1',
+      refCode: 'DOS-APC-MOD',
       category: 'ACADEMIC',
-      title: 'Validation des bulletins du 1er Trimestre',
+      title: 'Validation des relevés de compétences APC',
       concerned: 'Filière Élevage Agro-pastoral (2ème EA)',
       dueDate: 'Clôture dans 48h',
-      impact: '42 bulletins prêts',
+      impact: '42 relevés prêts',
       status: 'READY',
       statusLabel: 'Prêt signature',
-      href: '/reports/bulletins',
+      href: '/reports/releve-competences',
       actionText: 'Signer',
       icon: FileCheck2,
     },
@@ -267,7 +267,7 @@ export default function DashboardPage() {
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-emerald-50/90 mt-1">
-                Formule officielle : <strong className="text-white font-mono">{activePolicy.formulaLabel}</strong> • {activePolicy.periodCount} {activePolicy.periodLabelPlural}
+                Formule officielle : <strong className="text-white font-mono">{activePolicy.formulaLabel}</strong> • Évaluation Modulaire APC
               </p>
             </div>
           </div>

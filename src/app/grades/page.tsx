@@ -20,7 +20,7 @@ export default function GradesPage() {
   const [years, setYears]           = useState<any[]>([]);
 
   const [form, setForm] = useState({
-    classroomId: '', subjectId: '', academicYearId: '', examType: 'MIDTERM', trimestre: '1', maxScore: '20'
+    classroomId: '', subjectId: '', academicYearId: '', examType: 'MIDTERM', trimestre: '1', maxScore: '100'
   });
 
   const [students, setStudents] = useState<any[]>([]);
@@ -280,9 +280,14 @@ export default function GradesPage() {
             </select>
           </div>
           <div className="form-group">
-            <label htmlFor="grade-term">Période ({policy.periodLabelSingular})</label>
+            <label htmlFor="grade-term">{policy.periodType === 'MODULAIRE' ? 'Session Modulaire (APC)' : `Période (${policy.periodLabelSingular})`}</label>
             <select id="grade-term" value={form.trimestre} onChange={e => setForm({...form, trimestre: e.target.value})} className="form-input">
-              {policy.periodType === 'SEMESTRE' ? (
+              {policy.periodType === 'MODULAIRE' ? (
+                <>
+                  <option value="1">Session Normale (Annuelle APC)</option>
+                  <option value="2">Session de Rattrapage APC</option>
+                </>
+              ) : policy.periodType === 'SEMESTRE' ? (
                 <>
                   <option value="1">1er Semestre (S1)</option>
                   <option value="2">2ème Semestre (S2)</option>

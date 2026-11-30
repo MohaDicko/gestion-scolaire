@@ -9,7 +9,7 @@ export interface GradingPolicy {
   formulaDescription: string;
   defaultScale: number;
   passingScoreRatio: number; // ex: 0.50 (10/20 ou 50/100) ou 0.60 en APC
-  periodType: 'TRIMESTRE' | 'SEMESTRE';
+  periodType: 'TRIMESTRE' | 'SEMESTRE' | 'MODULAIRE';
   periodCount: number;
   periodLabelSingular: string;
   periodLabelPlural: string;
@@ -42,10 +42,10 @@ export const GRADING_POLICIES: Record<Exclude<InstitutionalProfileKey, 'ALL'>, G
       'Pondération privilégiant les travaux pratiques et le contrôle continu (2/3) associés à l’évaluation de synthèse (1/3) sur une échelle de 100 points.',
     defaultScale: 100,
     passingScoreRatio: 0.5,
-    periodType: 'TRIMESTRE',
-    periodCount: 3,
-    periodLabelSingular: 'Trimestre',
-    periodLabelPlural: 'Trimestres',
+    periodType: 'MODULAIRE',
+    periodCount: 1,
+    periodLabelSingular: 'Session APC',
+    periodLabelPlural: 'Sessions Modulaires APC',
     terms: {
       student: 'Apprenant',
       students: 'Apprenants',
