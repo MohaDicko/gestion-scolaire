@@ -42,6 +42,7 @@ export default function DashboardPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [greeting, setGreeting] = useState('Bonjour');
   const [currentDateFormatted, setCurrentDateFormatted] = useState('');
+  const [liveClock, setLiveClock] = useState('');
   const [activeTab, setActiveTab] = useState<WorklistTab>('all');
   const [stats, setStats] = useState({
     studentsCount: 131,
@@ -80,10 +81,24 @@ export default function DashboardPage() {
       })
     );
 
+    const updateClock = () => {
+      setLiveClock(
+        new Date().toLocaleTimeString('fr-FR', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+        })
+      );
+    };
+    updateClock();
+    const timer = setInterval(updateClock, 1000);
+
     try {
       const s = localStorage.getItem('auth_user');
       if (s) setUser(JSON.parse(s));
     } catch {}
+
+    return () => clearInterval(timer);
   }, []);
 
   const fetchStats = useCallback(async () => {
@@ -257,7 +272,13 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 self-start md:self-auto">
+          <div className="flex items-center gap-3 self-start md:self-auto">
+            {liveClock && (
+              <div className="hidden sm:flex flex-col items-end pr-3 border-r border-white/15">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-200/80">Heure Gao (GMT)</span>
+                <span className="font-mono text-lg font-extrabold text-white tracking-wider tabular-nums">{liveClock}</span>
+              </div>
+            )}
             <button
               type="button"
               onClick={() => router.push('/grades')}
@@ -272,6 +293,43 @@ export default function DashboardPage() {
             >
               Configurer barème
             </button>
+          </div>
+        </div>
+
+        {/* ── 0.5 BARRE DE PROGRESSION ANNÉE & RECOUVREMENT (STYLE TANDEM) ── */}
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200/70 dark:border-emerald-900/50 p-4 sm:p-5 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div>
+              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                OBJECTIF RECOUVREMENT ANNÉE 2025-2026
+              </div>
+              <div className="flex items-baseline gap-2 mt-0.5">
+                <span className="font-display text-xl sm:text-2xl font-extrabold text-[#062E22] dark:text-white tabular-nums">
+                  {(stats.invoicesPaid / 1000000).toFixed(1)} M FCFA
+                </span>
+                <span className="text-sm font-bold text-slate-400 tabular-nums">
+                  / {(stats.invoicesTotal / 1000000).toFixed(1)} M FCFA ({recouvrementRate}%)
+                </span>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 text-xs">
+              <span className="text-slate-500 dark:text-slate-400">
+                Reste <strong className="text-amber-600 dark:text-amber-400 tabular-nums">{(resteARecouvrer / 1000).toLocaleString('fr-FR')} k FCFA</strong> à encaisser
+              </span>
+              <button
+                type="button"
+                onClick={() => router.push('/finance/payments')}
+                className="font-bold text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer"
+              >
+                Caisse →
+              </button>
+            </div>
+          </div>
+          <div className="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#064e3b] via-[#059669] to-[#34d399] transition-all duration-700"
+              style={{ width: `${Math.min(100, Math.max(5, recouvrementRate))}%` }}
+            />
           </div>
         </div>
 

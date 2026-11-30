@@ -7,7 +7,7 @@ import React, { ReactNode, useEffect, useState, useCallback } from 'react';
 import {
   LayoutDashboard, Users, BookOpenCheck, CalendarDays,
   Briefcase, FileSpreadsheet, ReceiptText, Clock, Settings, LogOut,
-  ChevronRight, GraduationCap, Menu, Bell, Award, Landmark,
+  ChevronRight, ChevronLeft, GraduationCap, Menu, Bell, Award, Landmark,
   Zap, Activity, PackageCheck, Loader2, Moon, Sun, Search, Home,
   LibraryBig, ChevronDown, UserPlus, UserCheck, FileCheck2, Scale,
   Building2, ShieldCheck, Sliders, FileText, Receipt, Wifi, WifiOff,
@@ -123,6 +123,7 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
   const router   = useRouter();
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [user, setUser] = useState<{
     firstName?: string;
     lastName?: string;
@@ -154,6 +155,10 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
     setIsDark(dark);
     if (dark) document.documentElement.classList.add('dark');
     else document.documentElement.classList.remove('dark');
+
+    if (localStorage.getItem('cfppas_sidebar_collapsed') === 'true') {
+      setSidebarCollapsed(true);
+    }
     
     const hk = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
@@ -305,11 +310,17 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
             : []),
         ];
 
+  const toggleSidebarCollapsed = () => {
+    const next = !sidebarCollapsed;
+    setSidebarCollapsed(next);
+    try { localStorage.setItem('cfppas_sidebar_collapsed', String(next)); } catch {}
+  };
+
   /* ── SIDEBAR CONTENT (SIGNATURE TANDEM — VERT FORÊT SAHEL PROFOND) ── */
-  const SidebarContent = () => (
+  const SidebarContent = ({ collapsed = false }: { collapsed?: boolean }) => (
     <div className="flex flex-col h-full overflow-hidden bg-gradient-to-b from-[#062E22] via-[#05261C] to-[#031A13] text-white border-r border-emerald-900/60 shadow-xl">
       {/* School Identity Header CFP-PAS Gao */}
-      <div className="p-4 border-b border-white/10">
+      <div className={`p-4 border-b border-white/10 ${collapsed ? 'flex justify-center px-2' : ''}`}>
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-full bg-white p-0.5 ring-2 ring-amber-400/70 shadow-lg shrink-0 overflow-hidden flex items-center justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -319,32 +330,36 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
               className="w-full h-full object-contain rounded-full"
             />
           </div>
-          <div className="min-w-0 flex-1">
-            <div className="font-display text-sm font-extrabold text-white truncate tracking-tight">
-              CFP-PAS <span className="text-amber-400">GAO</span>
+          {!collapsed && (
+            <div className="min-w-0 flex-1">
+              <div className="font-display text-sm font-extrabold text-white truncate tracking-tight">
+                CFP-PAS <span className="text-amber-400">GAO</span>
+              </div>
+              <div className="text-[10px] text-emerald-200/80 truncate font-medium tracking-wide uppercase">
+                Agriculture au Sahel
+              </div>
+              <div className="flex items-center gap-1.5 mt-1">
+                <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/30">
+                  Gao • Mali
+                </span>
+                <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                  APC /100
+                </span>
+              </div>
             </div>
-            <div className="text-[10px] text-emerald-200/80 truncate font-medium tracking-wide uppercase">
-              Agriculture au Sahel
-            </div>
-            <div className="flex items-center gap-1.5 mt-1">
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/30">
-                Gao • Mali
-              </span>
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[9px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
-                APC /100
-              </span>
-            </div>
-          </div>
+          )}
         </div>
       </div>
 
       {/* Navigation Links */}
-      <nav aria-label="Navigation principale" className="flex-1 py-4 px-3 overflow-y-auto space-y-5">
+      <nav aria-label="Navigation principale" className={`flex-1 py-4 overflow-y-auto space-y-5 ${collapsed ? 'px-2' : 'px-3'}`}>
         {navSections.map(section => (
           <div key={section.title}>
-            <div className="px-3 pb-2 text-[10.5px] font-semibold text-emerald-300/65 uppercase tracking-[0.12em]">
-              {section.title}
-            </div>
+            {!collapsed && (
+              <div className="px-3 pb-2 text-[10.5px] font-semibold text-emerald-300/65 uppercase tracking-[0.12em]">
+                {section.title}
+              </div>
+            )}
             <div className="space-y-1">
               {section.items.map(item => {
                 const active = isActive(item.href);
@@ -352,8 +367,11 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
                   <Link
                     key={item.href}
                     href={item.href}
+                    title={collapsed ? item.label : undefined}
                     onClick={() => setSidebarOpen(false)}
-                    className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13.5px] leading-snug tracking-[-0.01em] transition-all ${
+                    className={`flex items-center rounded-xl text-[13.5px] leading-snug tracking-[-0.01em] transition-all ${
+                      collapsed ? 'justify-center p-2.5' : 'gap-3 px-3.5 py-2.5'
+                    } ${
                       active
                         ? 'bg-gradient-to-r from-[#059669] to-[#10b981] text-white font-semibold shadow-md shadow-emerald-950/40 ring-1 ring-white/15'
                         : 'text-emerald-50/85 font-medium hover:text-white hover:bg-white/10'
@@ -362,8 +380,8 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
                     <span className={`shrink-0 ${active ? 'text-white' : 'text-emerald-300/80'}`}>
                       {item.icon}
                     </span>
-                    <span className="flex-1 truncate">{item.label}</span>
-                    {item.badge && (
+                    {!collapsed && <span className="flex-1 truncate">{item.label}</span>}
+                    {!collapsed && item.badge && (
                       <span className="bg-amber-500 text-white rounded-full text-[11px] font-bold min-w-[22px] h-5 px-1.5 inline-flex items-center justify-center shadow-sm">
                         {item.badge}
                       </span>
@@ -377,30 +395,49 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
       </nav>
 
       {/* PWA Install Promotion */}
-      <PWAInstallPrompt variant="sidebar" />
+      {!collapsed && <PWAInstallPrompt variant="sidebar" />}
+
+      {/* Collapse Toggle Button (Style Tandem : « Réduire le menu ») */}
+      <div className="hidden lg:block px-3 py-2 border-t border-white/10">
+        <button
+          type="button"
+          onClick={toggleSidebarCollapsed}
+          title={collapsed ? 'Déplier le menu' : 'Réduire le menu'}
+          className={`w-full flex items-center rounded-xl text-xs font-semibold text-emerald-200/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer ${
+            collapsed ? 'justify-center p-2' : 'gap-2.5 px-3 py-2'
+          }`}
+        >
+          <ChevronLeft size={16} className={`transition-transform duration-300 ${collapsed ? 'rotate-180' : ''}`} />
+          {!collapsed && <span>Réduire le menu</span>}
+        </button>
+      </div>
 
       {/* User Footer */}
-      <div className="p-3 border-t border-white/10 bg-[#031912]/80">
+      <div className={`p-3 border-t border-white/10 bg-[#031912]/80 ${collapsed ? 'flex justify-center' : ''}`}>
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white text-xs font-bold flex items-center justify-center shrink-0 ring-2 ring-white/20">
             {initials}
           </div>
-          <div className="flex-1 min-w-0">
-            <div className="text-xs font-bold text-white truncate">
-              {displayName}
-            </div>
-            <div className="text-[10px] font-semibold text-amber-300 truncate">
-              {roleLabel}
-            </div>
-          </div>
-          <button
-            onClick={handleLogout}
-            title="Déconnexion"
-            aria-label="Déconnexion"
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-emerald-200/70 hover:text-white hover:bg-rose-500/25 transition-colors cursor-pointer"
-          >
-            <LogOut size={15} strokeWidth={2} />
-          </button>
+          {!collapsed && (
+            <>
+              <div className="flex-1 min-w-0">
+                <div className="text-xs font-bold text-white truncate">
+                  {displayName}
+                </div>
+                <div className="text-[10px] font-semibold text-amber-300 truncate">
+                  {roleLabel}
+                </div>
+              </div>
+              <button
+                onClick={handleLogout}
+                title="Déconnexion"
+                aria-label="Déconnexion"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-emerald-200/70 hover:text-white hover:bg-rose-500/25 transition-colors cursor-pointer"
+              >
+                <LogOut size={15} strokeWidth={2} />
+              </button>
+            </>
+          )}
         </div>
       </div>
     </div>
@@ -410,9 +447,9 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
     <div className="flex h-screen w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-hidden">
       <a className="skip-link" href="#main-content">Aller au contenu principal</a>
 
-      {/* ── Desktop Sidebar ── */}
-      <aside className="hidden lg:block w-64 h-full shrink-0">
-        <SidebarContent />
+      {/* ── Desktop Sidebar (Rétractable fluide façon Tandem) ── */}
+      <aside className={`hidden lg:block h-full shrink-0 transition-all duration-300 ease-in-out ${sidebarCollapsed ? 'w-[76px]' : 'w-64'}`}>
+        <SidebarContent collapsed={sidebarCollapsed} />
       </aside>
 
       {/* ── Mobile Sidebar Overlay ── */}
@@ -554,6 +591,15 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
                   {roleLabel}
                 </div>
               </div>
+              <button
+                type="button"
+                onClick={handleLogout}
+                title="Déconnexion"
+                className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 dark:hover:bg-rose-950/40 dark:hover:text-rose-300 text-xs font-semibold text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+              >
+                <LogOut size={13} />
+                <span>Déconnexion</span>
+              </button>
             </div>
 
             {/* Theme Toggle */}
