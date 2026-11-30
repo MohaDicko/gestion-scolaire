@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getSession } from '@/lib/auth';
-import { resolveSubjectLabel, isNonAcademicSubjectLabel } from '@/lib/subjectLabels';
+import { resolveSubjectLabel, isNonAcademicSubjectLabel, getModuleDedupeKey } from '@/lib/subjectLabels';
 import { getGradingPolicyBySchoolType, computeSubjectAverage, computeMention } from '@/lib/gradingPolicy';
 
 export async function GET(request: Request) {
@@ -75,33 +75,68 @@ export async function GET(request: Request) {
   const policy = getGradingPolicyBySchoolType(school?.type, school?.gradingScale);
   const scale = policy.defaultScale;
 
-  // Calcul moyennes pondérées par coefficient selon la formule officielle du type d'école
-  const subjectResults = timetableSubjectsData
-    .filter(subject => !isNonAcademicSubjectLabel(subject.name))
-    .map(subject => {
-      const officialSubject = resolveSubjectLabel(subject, officialSubjects, employees);
-      const subjectGrades = grades.filter((grade) => grade.subjectId === subject.id);
-      const { classAverage, compositionAverage, finalAverage: avg, mention } = computeSubjectAverage(
-        subjectGrades,
-        policy,
-        scale
-      );
-      const lastGrade = subjectGrades[subjectGrades.length - 1];
-      return {
-        subjectName: officialSubject.name,
-        subjectCode: officialSubject.code,
+  // Regrouper et dédupliquer les modules (un module avec plusieurs créneaux horaires n'apparaît qu'une seule fois)
+  const groupedModules = new Map<
+    string,
+    {
+      name: string;
+      code: string;
+      coefficient: number;
+      subjectIds: string[];
+    }
+  >();
+
+  for (const subject of timetableSubjectsData) {
+    if (isNonAcademicSubjectLabel(subject.name)) continue;
+    const officialSubject = resolveSubjectLabel(subject, officialSubjects, employees);
+    if (isNonAcademicSubjectLabel(officialSubject.name)) continue;
+
+    const key = getModuleDedupeKey(officialSubject.name);
+    const existing = groupedModules.get(key);
+    if (!existing) {
+      groupedModules.set(key, {
+        name: officialSubject.name,
+        code: officialSubject.code,
         coefficient: subject.coefficient,
-        classAverage,
-        compositionAverage,
-        score: avg,
-        maxScore: scale,
-        average: avg,
-        weighted: Math.round(avg * subject.coefficient * 100) / 100,
-        mention,
-        comment: lastGrade?.comment,
-        examType: lastGrade?.examType || 'FINAL',
-      };
-    });
+        subjectIds: [subject.id],
+      });
+    } else {
+      existing.subjectIds.push(subject.id);
+      if (subject.coefficient > existing.coefficient) {
+        existing.coefficient = subject.coefficient;
+      }
+      if ((existing.code.startsWith('SUB-') || existing.code.startsWith('SUBJ-')) &&
+          !officialSubject.code.startsWith('SUB-') && !officialSubject.code.startsWith('SUBJ-')) {
+        existing.code = officialSubject.code;
+        existing.name = officialSubject.name;
+      }
+    }
+  }
+
+  // Calcul moyennes pondérées par coefficient selon la formule officielle du type d'école
+  const subjectResults = Array.from(groupedModules.values()).map((mod) => {
+    const subjectGrades = grades.filter((grade) => mod.subjectIds.includes(grade.subjectId));
+    const { classAverage, compositionAverage, finalAverage: avg, mention } = computeSubjectAverage(
+      subjectGrades,
+      policy,
+      scale
+    );
+    const lastGrade = subjectGrades[subjectGrades.length - 1];
+    return {
+      subjectName: mod.name,
+      subjectCode: mod.code,
+      coefficient: mod.coefficient,
+      classAverage,
+      compositionAverage,
+      score: avg,
+      maxScore: scale,
+      average: avg,
+      weighted: Math.round(avg * mod.coefficient * 100) / 100,
+      mention,
+      comment: lastGrade?.comment,
+      examType: lastGrade?.examType || 'FINAL',
+    };
+  });
 
   const totalCoeff = subjectResults.reduce((s, r) => s + r.coefficient, 0);
   const totalWeighted = subjectResults.reduce((s, r) => s + r.weighted, 0);

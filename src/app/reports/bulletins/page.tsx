@@ -432,19 +432,19 @@ export default function BulletinsPage() {
   return (
     <AppLayout
       title="Bulletins de Notes"
-      subtitle="Génération et impression des bulletins trimestriels officiels"
+      subtitle="Génération et impression des relevés et bulletins officiels (Régime Modulaire APC /100)"
       breadcrumbs={[{ label: 'Scolarité', href: '/dashboard' }, { label: 'Bulletins' }]}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
         {/* ── Filtres (Sticky Toolbar) ── */}
-        <div className="sticky top-[72px] z-30 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/50 dark:border-slate-800/50 rounded-2xl p-4 sm:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.1)] transition-all">
+        <div className="sticky top-[72px] z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-emerald-200/60 dark:border-emerald-900/50 rounded-2xl p-4 sm:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
             
-            {/* Recherche élève */}
+            {/* Recherche apprenant */}
             <div className="md:col-span-2 relative" ref={searchContainerRef}>
               <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
-                Rechercher un élève
+                Rechercher un apprenant
               </label>
               <div className="relative">
                 <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -453,7 +453,7 @@ export default function BulletinsPage() {
                   value={search}
                   onChange={e => setSearch(e.target.value)}
                   placeholder="Nom, prénom ou matricule..."
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all outline-none"
+                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all outline-none"
                 />
                 
                 {/* Dropdown Suggestions */}
@@ -501,28 +501,27 @@ export default function BulletinsPage() {
               </select>
             </div>
 
-            {/* Trimestre & Bouton */}
+            {/* Session APC & Bouton */}
             <div className="flex gap-2">
               <div className="flex-1">
                 <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
-                  Trimestre
+                  Session APC
                 </label>
                 <select 
                   value={trimestre} 
                   onChange={e => setTrimestre(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all outline-none"
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all outline-none"
                 >
-                  <option value="1">1er Trimestre</option>
-                  <option value="2">2ème Trimestre</option>
-                  <option value="3">3ème Trimestre</option>
+                  <option value="1">Session Normale (APC)</option>
+                  <option value="2">Session de Rattrapage APC</option>
                 </select>
               </div>
               <button 
                 type="button"
                 onClick={loadBulletin} 
                 disabled={!selectedStudentId || !selectedYearId || loading}
-                aria-label="Générer le bulletin de l'élève sélectionné"
-                className="mt-6 flex-shrink-0 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white rounded-xl text-sm font-bold transition-all active:scale-95 flex items-center justify-center shadow-sm"
+                aria-label="Générer le bulletin de l'apprenant sélectionné"
+                className="mt-6 flex-shrink-0 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white rounded-xl text-sm font-bold transition-all active:scale-95 flex items-center justify-center shadow-sm cursor-pointer"
               >
                 {loading ? <Loader2 size={18} className="animate-spin" /> : <TrendingUp size={18} />}
               </button>
@@ -534,7 +533,7 @@ export default function BulletinsPage() {
         {/* ── Loader ── */}
         {loading && (
           <div className="bg-white rounded-2xl border border-slate-200 p-20 flex flex-col items-center justify-center text-slate-400">
-            <Loader2 size={40} className="animate-spin mb-4 text-indigo-500" />
+            <Loader2 size={40} className="animate-spin mb-4 text-emerald-600" />
             <p className="text-sm font-medium">Création du bulletin officiel en cours...</p>
           </div>
         )}
