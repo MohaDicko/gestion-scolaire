@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getSession } from '@/lib/auth';
-import { resolveSubjectLabel } from '@/lib/subjectLabels';
+import { resolveSubjectLabel, isNonAcademicSubjectLabel } from '@/lib/subjectLabels';
 import { getGradingPolicyBySchoolType, computeSubjectAverage, computeMention } from '@/lib/gradingPolicy';
 
 export async function GET(request: Request) {
@@ -57,7 +57,10 @@ export async function GET(request: Request) {
         prisma.subject.findMany({
           where: {
             tenantId: session.tenantId,
-            code: { not: { startsWith: 'SUB-' } },
+            AND: [
+              { code: { not: { startsWith: 'SUB-' } } },
+              { code: { not: { startsWith: 'SUBJ-' } } },
+            ],
           },
           select: { name: true, code: true },
         }),
@@ -73,30 +76,32 @@ export async function GET(request: Request) {
   const scale = policy.defaultScale;
 
   // Calcul moyennes pondérées par coefficient selon la formule officielle du type d'école
-  const subjectResults = timetableSubjectsData.map(subject => {
-    const officialSubject = resolveSubjectLabel(subject, officialSubjects, employees);
-    const subjectGrades = grades.filter((grade) => grade.subjectId === subject.id);
-    const { classAverage, compositionAverage, finalAverage: avg, mention } = computeSubjectAverage(
-      subjectGrades,
-      policy,
-      scale
-    );
-    const lastGrade = subjectGrades[subjectGrades.length - 1];
-    return {
-      subjectName: officialSubject.name,
-      subjectCode: officialSubject.code,
-      coefficient: subject.coefficient,
-      classAverage,
-      compositionAverage,
-      score: avg,
-      maxScore: scale,
-      average: avg,
-      weighted: Math.round(avg * subject.coefficient * 100) / 100,
-      mention,
-      comment: lastGrade?.comment,
-      examType: lastGrade?.examType || 'FINAL',
-    };
-  });
+  const subjectResults = timetableSubjectsData
+    .filter(subject => !isNonAcademicSubjectLabel(subject.name))
+    .map(subject => {
+      const officialSubject = resolveSubjectLabel(subject, officialSubjects, employees);
+      const subjectGrades = grades.filter((grade) => grade.subjectId === subject.id);
+      const { classAverage, compositionAverage, finalAverage: avg, mention } = computeSubjectAverage(
+        subjectGrades,
+        policy,
+        scale
+      );
+      const lastGrade = subjectGrades[subjectGrades.length - 1];
+      return {
+        subjectName: officialSubject.name,
+        subjectCode: officialSubject.code,
+        coefficient: subject.coefficient,
+        classAverage,
+        compositionAverage,
+        score: avg,
+        maxScore: scale,
+        average: avg,
+        weighted: Math.round(avg * subject.coefficient * 100) / 100,
+        mention,
+        comment: lastGrade?.comment,
+        examType: lastGrade?.examType || 'FINAL',
+      };
+    });
 
   const totalCoeff = subjectResults.reduce((s, r) => s + r.coefficient, 0);
   const totalWeighted = subjectResults.reduce((s, r) => s + r.weighted, 0);

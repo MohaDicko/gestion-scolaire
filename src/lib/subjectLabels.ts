@@ -8,6 +8,21 @@ export interface EmployeeLabel {
   lastName: string;
 }
 
+const NON_ACADEMIC_EXACT = new Set([
+  'lundi',
+  'mardi',
+  'mercredi',
+  'jeudi',
+  'vendredi',
+  'samedi',
+  'dimanche',
+  'pause',
+  'recreation',
+  'repos',
+  'dejeuner',
+  'et e',
+]);
+
 function normalizeLabel(value: string): string {
   return value
     .normalize('NFD')
@@ -22,25 +37,80 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+/**
+ * Détecte les libellés non pédagogiques issus d'imports d'emploi du temps
+ * (jours de la semaine, pauses, fragments corrompus) à exclure des bulletins.
+ */
+export function isNonAcademicSubjectLabel(name: string): boolean {
+  const norm = normalizeLabel(name);
+  if (!norm) return true;
+  if (NON_ACADEMIC_EXACT.has(norm)) return true;
+  // Exclure les fragments très courts sans vraie signification (ex: "et é")
+  const alphaOnly = norm.replace(/[^a-z0-9]/g, '');
+  if (alphaOnly.length <= 2 && norm !== 'tp' && norm !== 'ea') return true;
+  return false;
+}
+
+/**
+ * Nettoie un libellé de module pour l'affichage sur bulletin / relevé :
+ * supprime tout lieu ("Lieu: Château", "âteau", "Ferme", "Salle...")
+ * et tout nom de formateur/professeur rattaché.
+ */
+export function cleanModuleDisplayName(
+  rawName: string,
+  employees: EmployeeLabel[] = [],
+): string {
+  let cleaned = rawName
+    // Supprimer "Lieu: ..." / "Lieu : ..." jusqu'à la fin
+    .replace(/\s+lieu\s*:.*$/i, '')
+    // Supprimer mentions explicites de lieux connus du CFP-PAS (Château / âteau tronqué, Salle, Atelier, Ferme)
+    .replace(/\s*[-–(]\s*(?:ch[aâ]teau|[aâ]teau|salle\s+\w+|atelier\s*\w*|ferme\s*\w*|amphi\s*\w*)\s*\)?\s*$/i, '')
+    .replace(/\s+\b(?:ch[aâ]teau|[aâ]teau)\b\s*$/i, '')
+    .trim();
+
+  for (const employee of employees) {
+    const fullName = `${employee.firstName} ${employee.lastName}`.trim();
+    const reversedName = `${employee.lastName} ${employee.firstName}`.trim();
+    if (fullName.length >= 5) {
+      cleaned = cleaned
+        .replace(new RegExp(`\\s*(?:[-–/]|\\bprof\\.?|\\bm\\.?|\\bmme\\.?|\\bdr\\.?)?\\s*${escapeRegExp(fullName)}\\s*$`, 'i'), '')
+        .trim();
+    }
+    if (reversedName.length >= 5) {
+      cleaned = cleaned
+        .replace(new RegExp(`\\s*(?:[-–/]|\\bprof\\.?|\\bm\\.?|\\bmme\\.?|\\bdr\\.?)?\\s*${escapeRegExp(reversedName)}\\s*$`, 'i'), '')
+        .trim();
+    }
+  }
+
+  return cleaned.replace(/\s{2,}/g, ' ').trim();
+}
+
 export function resolveSubjectLabel(
   subject: SubjectLabelSource,
   officialSubjects: SubjectLabelSource[],
   employees: EmployeeLabel[] = [],
 ): SubjectLabelSource {
-  if (!subject.code.startsWith('SUB-')) return subject;
+  const isImportedCode =
+    subject.code.startsWith('SUB-') || subject.code.startsWith('SUBJ-');
 
-  const subjectLabel = normalizeLabel(subject.name);
-  const officialMatch = officialSubjects
-    .filter((candidate) => subjectLabel.startsWith(normalizeLabel(candidate.name)))
-    .sort((a, b) => normalizeLabel(b.name).length - normalizeLabel(a.name).length)[0];
+  const cleanedName = cleanModuleDisplayName(subject.name, employees);
+  const subjectLabel = normalizeLabel(cleanedName);
 
-  if (officialMatch) return officialMatch;
+  if (isImportedCode) {
+    const officialMatch = officialSubjects
+      .filter((candidate) => {
+        const candNorm = normalizeLabel(candidate.name);
+        return candNorm.length > 0 && subjectLabel.startsWith(candNorm);
+      })
+      .sort((a, b) => normalizeLabel(b.name).length - normalizeLabel(a.name).length)[0];
 
-  let cleanedName = subject.name.replace(/\s+lieu\s*:.*$/i, '').trim();
-  for (const employee of employees) {
-    const fullName = `${employee.firstName} ${employee.lastName}`.trim();
-    if (fullName.length < 5) continue;
-    cleanedName = cleanedName.replace(new RegExp(`\\s+${escapeRegExp(fullName)}\\s*$`, 'i'), '').trim();
+    if (officialMatch) {
+      return {
+        ...officialMatch,
+        name: cleanModuleDisplayName(officialMatch.name, employees),
+      };
+    }
   }
 
   return { ...subject, name: cleanedName };

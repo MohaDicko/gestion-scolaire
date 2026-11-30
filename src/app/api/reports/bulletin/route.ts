@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getSession } from '@/lib/auth';
 import { calculateClassBulletins, GradeInput } from '@/lib/grading';
+import { resolveSubjectLabel, isNonAcademicSubjectLabel } from '@/lib/subjectLabels';
 
 export async function GET(request: Request) {
   const session = await getSession();
@@ -46,6 +47,7 @@ export async function GET(request: Request) {
           select: {
             id: true,
             name: true,
+            code: true,
             coefficient: true
           }
         }
@@ -59,19 +61,45 @@ export async function GET(request: Request) {
       });
     }
 
-    // 2. Transformer pour le moteur de calcul (Inclure ExamType)
-    const formattedGrades: GradeInput[] = grades.map(g => ({
-      studentId: g.studentId,
-      studentName: `${g.student.firstName} ${g.student.lastName}`,
-      studentNumber: g.student.studentNumber,
-      subjectId: g.subjectId,
-      subjectName: g.subject.name,
-      coefficient: g.subject.coefficient,
-      score: g.score,
-      maxScore: g.maxScore,
-      examType: g.examType as any, // CONTINUOUS, MIDTERM, FINAL
-      trimestre: g.trimestre
-    }));
+    const [officialSubjects, employees] = await Promise.all([
+      prisma.subject.findMany({
+        where: {
+          tenantId: session.tenantId,
+          AND: [
+            { code: { not: { startsWith: 'SUB-' } } },
+            { code: { not: { startsWith: 'SUBJ-' } } },
+          ],
+        },
+        select: { name: true, code: true },
+      }),
+      prisma.employee.findMany({
+        where: { tenantId: session.tenantId },
+        select: { firstName: true, lastName: true },
+      }),
+    ]);
+
+    // 2. Transformer pour le moteur de calcul (Inclure ExamType) avec noms de modules nettoyés
+    const formattedGrades: GradeInput[] = grades
+      .filter(g => !isNonAcademicSubjectLabel(g.subject.name))
+      .map(g => {
+        const cleanSubject = resolveSubjectLabel(
+          { name: g.subject.name, code: g.subject.code },
+          officialSubjects,
+          employees
+        );
+        return {
+          studentId: g.studentId,
+          studentName: `${g.student.firstName} ${g.student.lastName}`,
+          studentNumber: g.student.studentNumber,
+          subjectId: g.subjectId,
+          subjectName: cleanSubject.name,
+          coefficient: g.subject.coefficient,
+          score: g.score,
+          maxScore: g.maxScore,
+          examType: g.examType as any, // CONTINUOUS, MIDTERM, FINAL
+          trimestre: g.trimestre
+        };
+      });
 
     // 3. Calculer les bulletins (Modèle Lycée Pondéré)
     const bulletins = calculateClassBulletins(formattedGrades);

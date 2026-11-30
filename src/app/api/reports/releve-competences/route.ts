@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getSession } from '@/lib/auth';
-import { resolveSubjectLabel } from '@/lib/subjectLabels';
+import { resolveSubjectLabel, isNonAcademicSubjectLabel } from '@/lib/subjectLabels';
 
 export async function GET(request: Request) {
   const session = await getSession();
@@ -34,7 +34,13 @@ export async function GET(request: Request) {
     }),
     prisma.school.findUnique({ where: { id: session.tenantId } }),
     prisma.subject.findMany({
-      where: { tenantId: session.tenantId, code: { not: { startsWith: 'SUB-' } } },
+      where: {
+        tenantId: session.tenantId,
+        AND: [
+          { code: { not: { startsWith: 'SUB-' } } },
+          { code: { not: { startsWith: 'SUBJ-' } } },
+        ],
+      },
       select: { name: true, code: true },
     }),
     prisma.employee.findMany({
@@ -52,7 +58,9 @@ export async function GET(request: Request) {
     gradesBySubject.set(grade.subjectId, subjectGrades);
   }
 
-  const moduleResults = Array.from(gradesBySubject.values()).map((subjectGrades, index) => {
+  const moduleResults = Array.from(gradesBySubject.values())
+    .filter((subjectGrades) => !isNonAcademicSubjectLabel(subjectGrades[0].subject.name))
+    .map((subjectGrades, index) => {
     const subject = subjectGrades[0].subject;
     const displaySubject = resolveSubjectLabel(subject, officialSubjects, employees);
     const seuil = subject.coefficient; // Ex: 75 ou 80 (seuil de passage en %)
