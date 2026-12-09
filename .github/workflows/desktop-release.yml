@@ -1,0 +1,53 @@
+name: Build Desktop Offline (.exe & .dmg)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: win
+          - os: macos-latest
+            platform: mac
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build offline Next.js + SQLite standalone bundle
+        run: node scripts/build-desktop.mjs
+
+      - name: Package Windows (.exe)
+        if: matrix.platform == 'win'
+        run: npx electron-builder --config electron-builder.json --win --publish never
+
+      - name: Package macOS (.dmg)
+        if: matrix.platform == 'mac'
+        run: npx electron-builder --config electron-builder.json --mac --publish never
+
+      - name: Upload Desktop Installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfppas-gao-desktop-${{ matrix.platform }}
+          path: |
+            dist-desktop/*.exe
+            dist-desktop/*.dmg
+          if-no-files-found: error

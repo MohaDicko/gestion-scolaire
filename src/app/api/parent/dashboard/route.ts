@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { ciEquals } from '@/lib/prismaHelpers';
 import { getSessionUniversal } from '@/lib/auth';
 
 export async function GET(request: Request) {
@@ -15,10 +16,7 @@ export async function GET(request: Request) {
     const students = await prisma.student.findMany({
       where: {
         tenantId: session.tenantId,
-        parentEmail: {
-          equals: session.email,
-          mode: 'insensitive' // Ignorer la casse pour plus de sécurité
-        },
+        parentEmail: ciEquals(session.email),
         isActive: true
       },
       include: {

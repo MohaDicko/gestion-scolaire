@@ -40,3 +40,9 @@ playwright-report/
 # Generated PWA Service Worker (rebuilt automatically on `npm run build`)
 public/sw.js
 public/sw.js.map
+
+# Desktop Electron build artifacts
+dist-desktop/
+prisma/desktop-template.db
+prisma/desktop-template.db-journal
+prisma/schema.desktop.prisma

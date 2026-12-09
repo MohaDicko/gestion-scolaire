@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { ciContains } from '@/lib/prismaHelpers';
 import { getSessionUniversal } from '@/lib/auth';
 import { getCachedData, setCachedData, invalidateCache } from '@/lib/cache';
 
@@ -25,9 +26,9 @@ export async function GET(request: Request) {
         isActive: true,
         ...(search ? {
           OR: [
-            { title: { contains: search, mode: 'insensitive' } },
-            { author: { contains: search, mode: 'insensitive' } },
-            { isbn: { contains: search, mode: 'insensitive' } }
+            { title: ciContains(search) },
+            { author: ciContains(search) },
+            { isbn: ciContains(search) }
           ]
         } : {})
       },

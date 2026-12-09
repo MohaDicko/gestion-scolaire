@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { ciContains } from '@/lib/prismaHelpers';
 import { getSession } from '@/lib/auth';
 import { logAudit } from '@/lib/audit';
 import bcrypt from 'bcryptjs';
@@ -21,9 +22,9 @@ export async function GET(request: Request) {
       tenantId: session.tenantId,
       ...(search ? {
         OR: [
-          { firstName: { contains: search, mode: 'insensitive' as const } },
-          { lastName: { contains: search, mode: 'insensitive' as const } },
-          { studentNumber: { contains: search, mode: 'insensitive' as const } },
+          { firstName: ciContains(search) },
+          { lastName: ciContains(search) },
+          { studentNumber: ciContains(search) },
         ],
       } : {})
     };

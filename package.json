@@ -2,6 +2,7 @@
   "name": "school-erp-monorepo",
   "version": "1.1.0",
   "private": true,
+  "main": "electron/main.js",
   "engines": {
     "node": "24.x"
   },
@@ -20,6 +21,9 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "backup": "npx tsx scripts/backup.ts",
+    "desktop:prepare": "node scripts/build-desktop.mjs",
+    "desktop:win": "node scripts/build-desktop.mjs && npx electron-builder --config electron-builder.json --win --publish never && npx prisma generate",
+    "desktop:mac": "node scripts/build-desktop.mjs && npx electron-builder --config electron-builder.json --mac --publish never && npx prisma generate",
     "pre-push": "powershell -ExecutionPolicy Bypass -File scripts/pre-push-check.ps1",
     "install-hooks": "node scripts/install-hooks.js"
   },
@@ -83,6 +87,8 @@
     "@types/web-push": "^3.6.4",
     "@vitejs/plugin-react": "^4.2.1",
     "autoprefixer": "^10.5.0",
+    "electron": "^45.6.2",
+    "electron-builder": "^26.18.0",
     "eslint": "^8.57.0",
     "eslint-config-next": "^15.5.20",
     "jsdom": "^24.1.3",

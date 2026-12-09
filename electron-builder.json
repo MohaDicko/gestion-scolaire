@@ -1,0 +1,47 @@
+{
+  "appId": "ml.cfppas.gao.erp",
+  "productName": "CFP-PAS Gao ERP",
+  "directories": {
+    "output": "dist-desktop"
+  },
+  "files": [
+    "electron/**/*",
+    "package.json",
+    "!node_modules/**/*",
+    "!.next/**/*",
+    "!src/**/*",
+    "!tests/**/*"
+  ],
+  "extraResources": [
+    {
+      "from": ".next/standalone",
+      "to": "standalone",
+      "filter": ["**/*"]
+    },
+    {
+      "from": "prisma/desktop-template.db",
+      "to": "desktop-template.db"
+    }
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "electron/icon.png",
+    "artifactName": "CFP-PAS-Gao-ERP-${version}-Windows-Portable.exe"
+  },
+  "mac": {
+    "target": [
+      {
+        "target": "dmg",
+        "arch": ["arm64", "x64"]
+      }
+    ],
+    "icon": "electron/icon.png",
+    "category": "public.app-category.education",
+    "artifactName": "CFP-PAS-Gao-ERP-${version}-macOS-${arch}.dmg"
+  }
+}

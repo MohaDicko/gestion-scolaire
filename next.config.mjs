@@ -4,16 +4,19 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+const isDesktopBuild = process.env.DESKTOP_BUILD === '1';
+
 const withSerwist = withSerwistInit({
   swSrc: "src/app/sw.ts",
   swDest: "public/sw.js",
-  disable: process.env.NODE_ENV === "development",
+  disable: process.env.NODE_ENV === "development" || isDesktopBuild,
 });
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   outputFileTracingRoot: __dirname,
+  ...(isDesktopBuild ? { output: 'standalone', typescript: { ignoreBuildErrors: true } } : {}),
   images: {
     domains: [],
   },

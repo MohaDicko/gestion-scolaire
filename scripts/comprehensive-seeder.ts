@@ -1,4 +1,4 @@
-import { PrismaClient, UserRole, Gender, ExamType, SchoolType, Plan } from '@prisma/client';
+import { PrismaClient } from '@prisma/client';
 const prisma = new PrismaClient();
 
 async function main() {

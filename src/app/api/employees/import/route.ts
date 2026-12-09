@@ -1,8 +1,11 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getSession } from '@/lib/auth';
-import { EmployeeType, Gender, UserRole } from '@prisma/client';
 import * as bcrypt from 'bcryptjs';
+
+type EmployeeType = 'TEACHER' | 'ADMINISTRATIVE' | 'DIRECTOR' | 'CENSEUR' | 'SURVEILLANT_GENERAL' | 'DIRECTEUR_DES_ETUDES' | 'SUPPORT';
+type Gender = 'MALE' | 'FEMALE';
+type UserRole = 'SUPER_ADMIN' | 'SCHOOL_ADMIN' | 'TEACHER' | 'STUDENT' | 'PARENT' | 'ACCOUNTANT' | 'CENSEUR' | 'SURVEILLANT_GENERAL' | 'DIRECTEUR_DES_ETUDES';
 
 function normalizeEmployeeType(rawPoste?: string): EmployeeType {
   if (!rawPoste) return 'TEACHER';
