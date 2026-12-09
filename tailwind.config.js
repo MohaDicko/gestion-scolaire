@@ -11,24 +11,27 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: [
-          "var(--font-jakarta)",
-          "var(--font-inter)",
+          "var(--font-manrope)",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
           "sans-serif"
         ],
         display: [
-          "var(--font-jakarta)",
-          "var(--font-inter)",
+          "var(--font-manrope)",
           "-apple-system",
           "sans-serif"
         ],
         fiori: [
-          "var(--font-jakarta)",
-          "var(--font-inter)",
+          "var(--font-manrope)",
           "-apple-system",
           "sans-serif"
+        ],
+        mono: [
+          "var(--font-mono)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "monospace"
         ],
       },
       colors: {

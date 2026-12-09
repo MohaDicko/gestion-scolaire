@@ -31,8 +31,8 @@ const nextConfig = {
     const cspDirectives = [
       "default-src 'self'",
       scriptSrc,
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://sdk.openui5.org",
-      "font-src 'self' data: https://fonts.gstatic.com https://sdk.openui5.org",
+      "style-src 'self' 'unsafe-inline'",
+      "font-src 'self' data:",
       // Allow images from self, data URIs, blobs, Supabase and HTTPS sources (logos, icons)
       "img-src 'self' data: blob: https: http:",
       // Allow API calls to self, Supabase, Upstash
@@ -88,6 +88,12 @@ const nextConfig = {
 
   eslint: {
     ignoreDuringBuilds: true,
+  },
+  webpack: (config, { dev }) => {
+    if (!dev) {
+      config.cache = false;
+    }
+    return config;
   },
 };
 

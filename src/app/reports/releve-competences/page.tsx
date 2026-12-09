@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import AppLayout from "@/components/AppLayout";
-import { FileText, Download, Search, Loader2, Award, CheckCircle2, XCircle } from "lucide-react";
+import { FileText, Download, Search, Loader2, Award, CheckCircle2, XCircle, Printer } from "lucide-react";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import { DIRECTOR_STAMP_BASE64 } from "@/lib/directorStampData";
@@ -423,9 +423,9 @@ export default function ReleveCompetencesPage() {
             )}
           </div>
 
-          {/* Annee */}
+          {/* Année */}
           <div style={{ minWidth: "190px" }}>
-            <label style={{ display: "block", fontSize: "11px", fontWeight: 700, color: "#64748b", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "6px" }}>Annee / Promotion</label>
+            <label style={{ display: "block", fontSize: "11px", fontWeight: 700, color: "#64748b", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "6px" }}>Année / Promotion</label>
             <select value={selectedYearId} onChange={e => setSelectedYearId(e.target.value)}
               style={{ width: "100%", padding: "11px 14px", border: "1.5px solid #e2e8f0", borderRadius: "12px", fontSize: "13px", outline: "none", background: "white", fontWeight: 600 }}>
               <option value="">-- Choisir --</option>
@@ -448,59 +448,64 @@ export default function ReleveCompetencesPage() {
         {loadingPreview && (
           <div style={{ background: "white", borderRadius: "16px", border: "1px solid #f1f5f9", padding: "60px", display: "flex", flexDirection: "column", alignItems: "center", gap: "12px", color: "#94a3b8" }}>
             <Loader2 size={36} style={{ animation: "spin 1s linear infinite", color: "#16a34a" }} />
-            <span style={{ fontSize: "14px", fontWeight: 500 }}>Chargement du releve...</span>
+            <span style={{ fontSize: "14px", fontWeight: 500 }}>Chargement du relevé...</span>
           </div>
         )}
 
-        {/* Preview du releve */}
+        {/* Preview du relevé */}
         {!loadingPreview && preview && (
-          <div style={{ background: "white", borderRadius: "20px", border: "1px solid #f1f5f9", boxShadow: "0 4px 24px rgba(0,0,0,0.05)", overflow: "hidden" }}>
+          <div className="print-a4" style={{ background: "white", borderRadius: "20px", border: "1px solid #f1f5f9", boxShadow: "0 4px 24px rgba(0,0,0,0.05)", overflow: "hidden" }}>
 
             {/* Header */}
-            <div style={{ background: "linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%)", color: "white", padding: "24px 28px" }}>
+            <div style={{ background: "linear-gradient(135deg, #064e3b 0%, #047857 100%)", color: "white", padding: "24px 28px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "16px", flexWrap: "wrap" }}>
                 <div>
-                  <div style={{ fontSize: "10px", color: "#94a3b8", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "6px" }}>Releve de Competences Officiel</div>
+                  <div style={{ fontSize: "10px", color: "#a7f3d0", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "6px" }}>Relevé de Compétences Officiel</div>
                   <h2 style={{ margin: "0 0 4px", fontSize: "22px", fontWeight: 900 }}>
                     {preview.student.firstName} {preview.student.lastName.toUpperCase()}
                   </h2>
-                  <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", marginTop: "10px" }}>
-                    <span style={{ background: "rgba(255,255,255,0.1)", padding: "4px 12px", borderRadius: "8px", fontSize: "12px", fontWeight: 600 }}>Matricule : {preview.student.studentNumber}</span>
-                    <span style={{ background: "rgba(255,255,255,0.1)", padding: "4px 12px", borderRadius: "8px", fontSize: "12px", fontWeight: 600 }}>Promotion : {preview.enrollment.academicYear}</span>
-                    <span style={{ background: "rgba(255,255,255,0.1)", padding: "4px 12px", borderRadius: "8px", fontSize: "12px", fontWeight: 600 }}>Specialite : {preview.enrollment.stream || preview.enrollment.level || preview.enrollment.classroom}</span>
+                  <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "10px" }}>
+                    <span className="font-mono" style={{ background: "rgba(255,255,255,0.12)", padding: "4px 12px", borderRadius: "8px", fontSize: "12px", fontWeight: 600 }}>Matricule : {preview.student.studentNumber}</span>
+                    <span style={{ background: "rgba(255,255,255,0.12)", padding: "4px 12px", borderRadius: "8px", fontSize: "12px", fontWeight: 600 }}>Promotion : {preview.enrollment.academicYear}</span>
+                    <span style={{ background: "rgba(255,255,255,0.12)", padding: "4px 12px", borderRadius: "8px", fontSize: "12px", fontWeight: 600 }}>Spécialité : {preview.enrollment.stream || preview.enrollment.level || preview.enrollment.classroom}</span>
                   </div>
                 </div>
                 {/* Score global */}
-                <div style={{ background: "rgba(255,255,255,0.08)", borderRadius: "16px", padding: "16px 20px", textAlign: "center", minWidth: "140px", border: "1px solid rgba(255,255,255,0.1)" }}>
-                  <div style={{ fontSize: "36px", fontWeight: 900, color: preview.summary.admis ? "#4ade80" : "#f87171", lineHeight: 1 }}>{preview.summary.noteGlobale}</div>
-                  <div style={{ fontSize: "10px", color: "#94a3b8", textTransform: "uppercase", fontWeight: 700, marginTop: "4px", marginBottom: "8px" }}>Moy. / 100</div>
-                  <div style={{ background: preview.summary.admis ? "rgba(74,222,128,0.2)" : "rgba(248,113,113,0.2)", color: preview.summary.admis ? "#4ade80" : "#f87171", borderRadius: "8px", padding: "4px 10px", fontSize: "11px", fontWeight: 800 }}>
+                <div className="tabular-nums" style={{ background: "rgba(255,255,255,0.1)", borderRadius: "16px", padding: "16px 20px", textAlign: "center", minWidth: "140px", border: "1px solid rgba(255,255,255,0.15)" }}>
+                  <div style={{ fontSize: "36px", fontWeight: 900, color: preview.summary.admis ? "#86efac" : "#fca5a5", lineHeight: 1 }}>{preview.summary.noteGlobale}</div>
+                  <div style={{ fontSize: "10px", color: "#d1fae5", textTransform: "uppercase", fontWeight: 700, marginTop: "4px", marginBottom: "8px" }}>Moy. / 100</div>
+                  <div style={{ background: preview.summary.admis ? "rgba(134,239,172,0.2)" : "rgba(252,165,165,0.2)", color: preview.summary.admis ? "#86efac" : "#fca5a5", borderRadius: "8px", padding: "4px 10px", fontSize: "11px", fontWeight: 800 }}>
                     {preview.summary.admis ? "ADMIS(E)" : "NON ADMIS(E)"}
                   </div>
                 </div>
               </div>
 
-              {/* Bouton PDF */}
-              <div style={{ marginTop: "16px", display: "flex", gap: "12px", flexWrap: "wrap" }}>
+              {/* Boutons PDF & Impression */}
+              <div className="no-print" style={{ marginTop: "16px", display: "flex", gap: "12px", flexWrap: "wrap" }}>
                 <button onClick={generatePDF} disabled={isGenerating === preview.student.id}
-                  style={{ padding: "10px 20px", background: "white", color: "#0f172a", border: "none", borderRadius: "10px", fontWeight: 700, fontSize: "13px", cursor: "pointer", display: "flex", alignItems: "center", gap: "8px", boxShadow: "0 2px 8px rgba(0,0,0,0.15)" }}>
+                  style={{ padding: "10px 20px", background: "white", color: "#064e3b", border: "none", borderRadius: "10px", fontWeight: 700, fontSize: "13px", cursor: "pointer", display: "flex", alignItems: "center", gap: "8px", boxShadow: "0 2px 8px rgba(0,0,0,0.15)" }}>
                   {isGenerating === preview.student.id ? <Loader2 size={15} style={{ animation: "spin 1s linear infinite" }} /> : <Download size={15} />}
-                  Telecharger PDF Officiel
+                  Télécharger PDF Officiel
+                </button>
+                <button onClick={() => window.print()}
+                  style={{ padding: "10px 18px", background: "rgba(255,255,255,0.14)", color: "white", border: "1px solid rgba(255,255,255,0.25)", borderRadius: "10px", fontWeight: 700, fontSize: "13px", cursor: "pointer", display: "flex", alignItems: "center", gap: "8px" }}>
+                  <Printer size={15} />
+                  Imprimer (A4)
                 </button>
               </div>
             </div>
 
             {/* Stats rapides */}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "1px", background: "#f1f5f9" }}>
+            <div className="tabular-nums" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "1px", background: "#f1f5f9" }}>
               {[
                 { label: "Modules Total", value: preview.summary.totalModules.toString(), color: "#475569" },
-                { label: "Modules Valides", value: `${preview.summary.modulesReussis}`, color: "#16a34a" },
-                { label: "Modules Echoues", value: `${preview.summary.totalModules - preview.summary.modulesReussis}`, color: "#dc2626" },
-                { label: "Taux de Reussite", value: `${preview.summary.totalModules > 0 ? Math.round(preview.summary.modulesReussis / preview.summary.totalModules * 100) : 0}%`, color: "#2563eb" },
+                { label: "Modules Validés", value: `${preview.summary.modulesReussis}`, color: "#16a34a" },
+                { label: "Modules Échoués", value: `${preview.summary.totalModules - preview.summary.modulesReussis}`, color: "#dc2626" },
+                { label: "Taux de Réussite", value: `${preview.summary.totalModules > 0 ? Math.round(preview.summary.modulesReussis / preview.summary.totalModules * 100) : 0}%`, color: "#047857" },
               ].map(stat => (
                 <div key={stat.label} style={{ background: "white", padding: "14px 18px" }}>
                   <div style={{ fontSize: "22px", fontWeight: 900, color: stat.color }}>{stat.value}</div>
-                  <div style={{ fontSize: "11px", color: "#94a3b8", fontWeight: 600, marginTop: "2px" }}>{stat.label}</div>
+                  <div style={{ fontSize: "11px", color: "#64748b", fontWeight: 600, marginTop: "2px" }}>{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -510,7 +515,7 @@ export default function ReleveCompetencesPage() {
               <table style={{ width: "100%", borderCollapse: "collapse" }}>
                 <thead>
                   <tr style={{ background: "#f8fafc", borderBottom: "2px solid #e2e8f0" }}>
-                    {["N°", "Titre du Module", "Duree (H)", "Seuil (%)", "Note (/100)", "Resultat"].map(h => (
+                    {["N°", "Titre du Module", "Durée (H)", "Seuil (%)", "Note (/100)", "Résultat"].map(h => (
                       <th key={h} style={{ padding: "12px 14px", fontSize: "10px", fontWeight: 700, color: "#64748b", textTransform: "uppercase", letterSpacing: "0.05em", textAlign: h === "Titre du Module" ? "left" : "center" }}>{h}</th>
                     ))}
                   </tr>
@@ -546,7 +551,7 @@ export default function ReleveCompetencesPage() {
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 {preview.summary.admis ? <CheckCircle2 size={20} color="#16a34a" /> : <XCircle size={20} color="#dc2626" />}
                 <span style={{ fontWeight: 800, fontSize: "15px", color: preview.summary.admis ? "#15803d" : "#dc2626" }}>
-                  {preview.summary.admis ? "ADMIS(E) - Formation completement validee" : `NON ADMIS(E) - ${preview.summary.totalModules - preview.summary.modulesReussis} module(s) a reprendre`}
+                  {preview.summary.admis ? "ADMIS(E) — Formation complètement validée" : `NON ADMIS(E) — ${preview.summary.totalModules - preview.summary.modulesReussis} module(s) à reprendre`}
                 </span>
               </div>
               <div style={{ fontSize: "13px", color: "#64748b", fontWeight: 600 }}>
@@ -562,9 +567,9 @@ export default function ReleveCompetencesPage() {
             <div style={{ width: "64px", height: "64px", background: "white", borderRadius: "16px", border: "1px solid #e2e8f0", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "16px", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
               <FileText size={28} color="#94a3b8" />
             </div>
-            <h3 style={{ margin: "0 0 8px", fontSize: "18px", fontWeight: 700, color: "#475569" }}>Selectionner un apprenant</h3>
-            <p style={{ margin: 0, fontSize: "14px", color: "#94a3b8", maxWidth: "380px" }}>
-              Recherchez un apprenant et selectionnez la promotion pour generer son Releve de Competences officiel CFPPAS.
+            <h3 style={{ margin: "0 0 8px", fontSize: "18px", fontWeight: 700, color: "#475569" }}>Sélectionner un apprenant</h3>
+            <p style={{ margin: 0, fontSize: "14px", color: "#64748b", maxWidth: "380px" }}>
+              Recherchez un apprenant et sélectionnez la promotion pour générer son Relevé de Compétences officiel CFP-PAS.
             </p>
           </div>
         )}

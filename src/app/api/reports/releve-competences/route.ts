@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getSession } from '@/lib/auth';
-import { resolveSubjectLabel, isNonAcademicSubjectLabel } from '@/lib/subjectLabels';
+import { resolveSubjectLabel, isNonAcademicSubjectLabel, getModuleDedupeKey } from '@/lib/subjectLabels';
 
 export async function GET(request: Request) {
   const session = await getSession();
@@ -51,18 +51,21 @@ export async function GET(request: Request) {
 
   if (!student) return NextResponse.json({ error: 'Eleve non trouve' }, { status: 404 });
 
-  const gradesBySubject = new Map<string, typeof grades>();
+  const gradesByModule = new Map<string, { subject: typeof grades[0]['subject']; displaySubject: { name: string; code: string }; grades: typeof grades }>();
   for (const grade of grades) {
-    const subjectGrades = gradesBySubject.get(grade.subjectId) || [];
-    subjectGrades.push(grade);
-    gradesBySubject.set(grade.subjectId, subjectGrades);
+    if (isNonAcademicSubjectLabel(grade.subject.name)) continue;
+    const displaySubject = resolveSubjectLabel(grade.subject, officialSubjects, employees);
+    if (isNonAcademicSubjectLabel(displaySubject.name)) continue;
+    const dedupeKey = getModuleDedupeKey(displaySubject.name) || grade.subjectId;
+    const existing = gradesByModule.get(dedupeKey);
+    if (existing) {
+      existing.grades.push(grade);
+    } else {
+      gradesByModule.set(dedupeKey, { subject: grade.subject, displaySubject, grades: [grade] });
+    }
   }
 
-  const moduleResults = Array.from(gradesBySubject.values())
-    .filter((subjectGrades) => !isNonAcademicSubjectLabel(subjectGrades[0].subject.name))
-    .map((subjectGrades, index) => {
-    const subject = subjectGrades[0].subject;
-    const displaySubject = resolveSubjectLabel(subject, officialSubjects, employees);
+  const moduleResults = Array.from(gradesByModule.values()).map(({ subject, displaySubject, grades: subjectGrades }, index) => {
     const seuil = subject.coefficient; // Ex: 75 ou 80 (seuil de passage en %)
     const notesSur100 = subjectGrades.map((grade) => {
       const noteMax = grade.maxScore || 100;
