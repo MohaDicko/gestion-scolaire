@@ -165,12 +165,15 @@ async function createWindow() {
       contextIsolation: true,
       nodeIntegration: false,
     },
-    show: false,
+    show: true,
   });
 
-  mainWindow.once('ready-to-show', () => {
-    mainWindow.show();
-  });
+  mainWindow.loadURL(
+    'data:text/html;charset=utf-8,' +
+      encodeURIComponent(
+        '<!doctype html><html><body style="margin:0;font-family:sans-serif;background:#064e3b;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column;gap:12px;"><h2 style="margin:0;">CFP-PAS Gao ERP</h2><p style="margin:0;opacity:.85;">Démarrage du serveur local hors-ligne...</p></body></html>'
+      )
+  );
 
   try {
     const baseUrl = await startEmbeddedServer();

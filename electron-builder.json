@@ -1,6 +1,7 @@
 {
   "appId": "ml.cfppas.gao.erp",
   "productName": "CFP-PAS Gao ERP",
+  "afterPack": "./scripts/after-pack-standalone.cjs",
   "directories": {
     "output": "dist-desktop"
   },
