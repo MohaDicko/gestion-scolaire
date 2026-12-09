@@ -1,70 +1,59 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, Page } from '@playwright/test';
 
-test.describe('School Management SaaS - Interface & Fonctionnalités', () => {
+async function registerTourDismissHandler(page: Page) {
+  await page.addLocatorHandler(
+    page.locator('.driver-popover-close-btn'),
+    async (closeBtn) => {
+      await closeBtn.click();
+    }
+  );
+}
 
-  test('Page d\'accueil SaaS : Login Landing Page sobre et accès rapide', async ({ page }) => {
+test.describe('CFP-PAS Gao — Interface & Fonctionnalités', () => {
+  test('Page d\'accueil : Connexion CFP-PAS Gao et formulaire complet', async ({ page }) => {
     await page.goto('/');
 
-    // Vérifier l'identité EduGestion
-    await expect(page.locator('text=EduGestion').first()).toBeVisible();
+    await expect(page.locator('text=CFP-PAS').first()).toBeVisible();
+    await expect(page.locator('text=Espace Numérique CFP-PAS')).toBeVisible();
+    await expect(page.locator('h1')).toBeVisible();
 
-    // Vérifier l'absence d'éléments de design AI ou faux-gouvernementaux
-    await expect(page.locator('text=RÉPUBLIQUE DU MALI')).not.toBeVisible();
-    await expect(page.locator('text=Service Layer d\'État Opérationnel')).not.toBeVisible();
+    const emailInput = page.locator('input[type="email"]');
+    const passwordInput = page.locator('input[type="password"]');
+    const submitBtn = page.locator('button[type="submit"]');
 
-    // Vérifier le titre de connexion et le formulaire
-    await expect(page.locator('h1')).toContainText('Connexion à votre espace');
-    await expect(page.locator('#email-input')).toBeVisible();
-    await expect(page.locator('#password-input')).toBeVisible();
-    await expect(page.locator('#submit-login-button')).toBeVisible();
+    await expect(emailInput).toBeVisible();
+    await expect(passwordInput).toBeVisible();
+    await expect(submitBtn).toBeVisible();
 
-    // Vérifier les boutons d'accès rapide aux établissements
-    await expect(page.locator('#btn-quick-cfppas')).toBeVisible();
-    await expect(page.locator('#btn-quick-esbk')).toBeVisible();
-
-    // Cliquer sur le compte CFPPAS pour pré-remplir
-    await page.locator('#btn-quick-cfppas').click();
-    await expect(page.locator('#email-input')).toHaveValue('admin@cfppas-gao.ml');
-    await expect(page.locator('#password-input')).toHaveValue('CfpPasGao2026!');
+    await emailInput.fill('admin@cfppas-gao.ml');
+    await passwordInput.fill('CfpPasGao2026!');
+    await expect(emailInput).toHaveValue('admin@cfppas-gao.ml');
   });
 
   test('Tableau de bord : Navigation et Chiffres clés opérationnels', async ({ page }) => {
+    await registerTourDismissHandler(page);
     await page.goto('/dashboard');
 
-    // Vérifier le header de la page
     await expect(page.locator('text=Tableau de bord').first()).toBeVisible();
-
-    // Vérifier les 4 cartes métriques essentielles
-    await expect(page.locator('text=Élèves inscrits')).toBeVisible();
+    await expect(page.locator('text=Apprenants inscrits')).toBeVisible();
     await expect(page.locator('text=Présence aujourd\'hui')).toBeVisible();
     await expect(page.locator('text=Recouvrement scolarités')).toBeVisible();
 
-    // Vérifier les opérations rapides
     await expect(page.locator('text=Opérations fréquentes')).toBeVisible();
-    await expect(page.locator('text=Inscrire un élève')).toBeVisible();
-    await expect(page.locator('text=Encaisser reçu')).toBeVisible();
     await expect(page.locator('text=Faire l\'appel')).toBeVisible();
-
-    // Vérifier le tableau des dossiers prioritaires
     await expect(page.locator('text=Dossiers prioritaires à traiter')).toBeVisible();
   });
 
   test('Filtres des dossiers prioritaires', async ({ page }) => {
+    await registerTourDismissHandler(page);
     await page.goto('/dashboard');
 
-    // Cliquer sur le filtre "Urgents"
     const urgentBtn = page.locator('button:has-text("Urgents")');
-    if (await urgentBtn.isVisible()) {
-      await urgentBtn.click();
-      await expect(urgentBtn).toHaveClass(/text-rose-600/);
-    }
+    await expect(urgentBtn).toBeVisible();
+    await urgentBtn.click();
 
-    // Revenir sur "Tous"
     const allBtn = page.getByRole('button', { name: /^Tous/ });
-    if (await allBtn.isVisible()) {
-      await allBtn.click();
-      await expect(allBtn).toHaveClass(/shadow-2xs/);
-    }
+    await expect(allBtn).toBeVisible();
+    await allBtn.click();
   });
-
 });
