@@ -199,8 +199,8 @@ export default function LoginPage() {
                 <BarChart3 className="w-5 h-5" />
               </div>
               <div>
-                <div className="font-display font-bold text-sm text-white">SYSCOHADA & Paie</div>
-                <div className="text-[11px] text-slate-300 mt-0.5">Vacations à 1 750 FCFA/h</div>
+                <div className="font-display font-bold text-sm text-white">SYSCOHADA &amp; Paie</div>
+                <div className="text-[11px] text-slate-300 mt-0.5">Comptabilité &amp; Émargement</div>
               </div>
             </div>
           </div>

@@ -9,6 +9,14 @@ const http = require('node:http');
 let mainWindow = null;
 let serverProcess = null;
 
+function writeLog(msg) {
+  try {
+    const logPath = path.join(app.getPath('userData'), 'desktop.log');
+    fs.mkdirSync(path.dirname(logPath), { recursive: true });
+    fs.appendFileSync(logPath, `[${new Date().toISOString()}] ${msg}\n`);
+  } catch {}
+}
+
 function getFreePort() {
   return new Promise((resolve, reject) => {
     const srv = net.createServer();
@@ -104,11 +112,18 @@ async function startEmbeddedServer() {
   });
 
   serverProcess.stderr.on('data', (chunk) => {
-    console.error('[Embedded Next.js]', chunk.toString());
+    const text = chunk.toString();
+    console.error('[Embedded Next.js]', text);
+    writeLog(`[server stderr] ${text.trim()}`);
+  });
+  serverProcess.on('exit', (code, signal) => {
+    writeLog(`[server exit] code=${code} signal=${signal}`);
   });
 
   const baseUrl = `http://127.0.0.1:${port}`;
+  writeLog(`Waiting for server at ${baseUrl}/login ...`);
   await waitForServer(`${baseUrl}/login`);
+  writeLog(`Server ready at ${baseUrl}`);
   return baseUrl;
 }
 
@@ -177,8 +192,11 @@ async function createWindow() {
 
   try {
     const baseUrl = await startEmbeddedServer();
+    writeLog(`Loading URL ${baseUrl}`);
     await mainWindow.loadURL(baseUrl);
+    writeLog('Loaded URL successfully');
   } catch (err) {
+    writeLog(`Startup error: ${err instanceof Error ? err.stack || err.message : String(err)}`);
     dialog.showErrorBox(
       'Erreur de démarrage CFP-PAS Gao',
       err instanceof Error ? err.message : String(err)
