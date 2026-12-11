@@ -425,7 +425,7 @@ export default function BulletinsPage() {
     }
   };
 
-  const activeScale = bulletin?.school?.gradingScale || 20;
+  const activeScale = bulletin?.school?.gradingScale || (bulletin?.school?.type === 'AGRO' ? 100 : 20);
   const activePassThreshold = activeScale * 0.5;
   const isPassing = bulletin ? bulletin.summary.generalAverage >= activePassThreshold : true;
 
@@ -695,7 +695,7 @@ export default function BulletinsPage() {
                 <tfoot className="bg-slate-50">
                   <tr>
                     <td colSpan={3} className="px-6 py-5 text-right font-bold text-slate-500 uppercase text-[11px] tracking-widest">
-                      Moyenne Trimestrielle
+                      {activeScale === 100 ? 'Moyenne Générale (APC)' : 'Moyenne Trimestrielle'}
                     </td>
                     <td className={`px-4 py-5 text-center text-lg font-black ${isPassing ? 'text-emerald-600' : 'text-red-600'}`}>
                       {bulletin.summary.generalAverage.toFixed(2)}
