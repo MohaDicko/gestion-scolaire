@@ -23,7 +23,7 @@ describe('POST /api/grades — Saisie des notes pour un trimestre', () => {
     vi.clearAllMocks();
     vi.mocked(prisma.subject.findFirst).mockResolvedValue({ id: 'sub-1' } as any);
     vi.mocked(prisma.academicYear.findFirst).mockResolvedValue({ id: 'ay-1' } as any);
-    vi.mocked(prisma.student.count).mockImplementation(async (args: any) => args?.where?.id?.in?.length ?? 1);
+    (vi.mocked(prisma.student.count) as any).mockImplementation(async (args: any) => args?.where?.id?.in?.length ?? 1);
   });
 
   it('Retourne 401 si non authentifié', async () => {
