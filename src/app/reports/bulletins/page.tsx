@@ -586,7 +586,7 @@ export default function BulletinsPage() {
                   </div>
 
                   {/* Actions Imprimer / Télécharger / Aperçu */}
-                  <div className="flex flex-col gap-2 flex-1 sm:flex-initial min-w-[170px] print:hidden">
+                  <div className="hidden sm:flex flex-col gap-2 flex-1 sm:flex-initial min-w-[170px] print:hidden">
                     <button 
                       type="button"
                       onClick={generatePDF} 
@@ -659,52 +659,54 @@ export default function BulletinsPage() {
 
 
             {/* Tableau des notes */}
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto bg-white dark:bg-slate-900 print:bg-white">
               <table className="w-full text-sm text-left">
-                <thead className="bg-slate-50 text-[10px] uppercase font-bold text-slate-500 tracking-wider">
+                <thead className="bg-slate-50 dark:bg-slate-800/80 text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider print:bg-slate-50">
                   <tr>
-                    <th className="px-6 py-4 border-b border-slate-200">Matière / Module</th>
-                    <th className="px-4 py-4 border-b border-slate-200 text-center">Coeff</th>
-                    <th className="px-4 py-4 border-b border-slate-200 text-right">Note</th>
-                    <th className="px-4 py-4 border-b border-slate-200 text-center">Moy/{activeScale}</th>
-                    <th className="px-4 py-4 border-b border-slate-200">Mention</th>
-                    <th className="px-6 py-4 border-b border-slate-200">Appréciation</th>
+                    <th className="px-6 py-4 border-b border-slate-200 dark:border-slate-700">Matière / Module</th>
+                    <th className="px-4 py-4 border-b border-slate-200 dark:border-slate-700 text-center">Coeff</th>
+                    <th className="px-4 py-4 border-b border-slate-200 dark:border-slate-700 text-right">Note</th>
+                    <th className="px-4 py-4 border-b border-slate-200 dark:border-slate-700 text-center">Moy/{activeScale}</th>
+                    <th className="px-4 py-4 border-b border-slate-200 dark:border-slate-700">Mention</th>
+                    <th className="px-6 py-4 border-b border-slate-200 dark:border-slate-700">Appréciation</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {bulletin.subjectResults.map((r, i) => (
-                    <tr key={i} className="hover:bg-slate-50/50 transition-colors">
-                      <td className="px-6 py-4 font-bold text-slate-900">{r.subjectName}</td>
-                      <td className="px-4 py-4 text-center font-semibold text-slate-400">{r.coefficient}</td>
+                    <tr key={i} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
+                      <td className="px-6 py-4 font-bold text-slate-900 dark:text-slate-100">{r.subjectName}</td>
+                      <td className="px-4 py-4 text-center font-semibold text-slate-500 dark:text-slate-400">{r.coefficient}</td>
                       <td className="px-4 py-4 text-right">
-                        <span className="font-bold text-slate-900">{r.score}</span>
+                        <span className="font-bold text-slate-900 dark:text-slate-100">{r.score}</span>
                         <span className="text-xs text-slate-400 ml-1">/{r.maxScore}</span>
                       </td>
-                      <td className={`px-4 py-4 text-center font-black ${r.average >= activePassThreshold ? 'text-emerald-600' : 'text-red-600'}`}>
+                      <td className={`px-4 py-4 text-center font-black ${r.average >= activePassThreshold ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
                         {r.average.toFixed(2)}
                       </td>
                       <td className="px-4 py-4">
                         <MentionBadge mention={r.mention} />
                       </td>
-                      <td className="px-6 py-4 text-xs text-slate-500 max-w-xs truncate">
+                      <td className="px-6 py-4 text-xs text-slate-500 dark:text-slate-400 max-w-xs truncate">
                         {r.comment || '—'}
                       </td>
                     </tr>
                   ))}
                 </tbody>
-                <tfoot className="bg-slate-50">
+                <tfoot className="bg-slate-50 dark:bg-slate-800/80 print:bg-slate-50">
                   <tr>
-                    <td colSpan={3} className="px-6 py-5 text-right font-bold text-slate-500 uppercase text-[11px] tracking-widest">
+                    <td colSpan={3} className="px-6 py-5 text-right font-bold text-slate-500 dark:text-slate-400 uppercase text-[11px] tracking-widest">
                       {activeScale === 100 ? 'Moyenne Générale (APC)' : 'Moyenne Trimestrielle'}
                     </td>
-                    <td className={`px-4 py-5 text-center text-lg font-black ${isPassing ? 'text-emerald-600' : 'text-red-600'}`}>
+                    <td className={`px-4 py-5 text-center text-lg font-black ${isPassing ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
                       {bulletin.summary.generalAverage.toFixed(2)}
                     </td>
                     <td colSpan={2} className="px-4 py-5">
                       <div className="flex items-center gap-2">
                         {isPassing ? <CheckCircle2 size={16} className="text-emerald-500" /> : <AlertCircle size={16} className="text-red-500" />}
-                        <span className="font-bold text-slate-700 text-sm">
-                          {isPassing ? 'Trimestre Validé' : 'Non Validé'}
+                        <span className="font-bold text-slate-700 dark:text-slate-200 text-sm">
+                          {activeScale === 100
+                            ? (isPassing ? 'Session Validée (APC)' : 'Non Validé')
+                            : (isPassing ? 'Trimestre Validé' : 'Non Validé')}
                         </span>
                       </div>
                     </td>

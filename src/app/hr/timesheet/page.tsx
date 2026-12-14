@@ -76,7 +76,7 @@ export default function TimesheetPage() {
     <AppLayout
       title="Tableau Utilitaire des Heures d'Enseignement"
       subtitle="Grille matricielle d'émargement mensuelle des formateurs (Heures Exécutées · Prévues · Perdues)"
-      breadcrumbs={[{ label: 'Accueil', href: '/dashboard' }, { label: 'Ressources Humaines', href: '/hr' }, { label: 'Tableau Utilitaire' }]}
+      breadcrumbs={[{ label: 'Accueil', href: '/dashboard' }, { label: 'Ressources Humaines', href: '/hr/dashboard' }, { label: 'Tableau Utilitaire' }]}
       actions={
         <div style={{ display: 'flex', gap: '10px' }}>
           <select
