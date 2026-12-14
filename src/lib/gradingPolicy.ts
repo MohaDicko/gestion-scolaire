@@ -191,7 +191,12 @@ export function getGradingPolicyBySchoolType(
       break;
   }
 
-  if (customScale && customScale > 0 && customScale !== basePolicy.defaultScale) {
+  if (
+    customScale &&
+    customScale > 0 &&
+    customScale !== basePolicy.defaultScale &&
+    !(basePolicy.defaultScale === 100 && customScale === 20)
+  ) {
     return {
       ...basePolicy,
       defaultScale: customScale,

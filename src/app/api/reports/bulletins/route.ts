@@ -44,32 +44,32 @@ export async function GET(request: Request) {
       })
     : [];
   const timetableSubjectIds = timetableSubjects.map((entry) => entry.subjectId);
-  const [timetableSubjectsData, grades, officialSubjects, employees] = timetableSubjectIds.length > 0
-    ? await Promise.all([
-        prisma.subject.findMany({
+  const [timetableSubjectsData, grades, officialSubjects, employees] = await Promise.all([
+    timetableSubjectIds.length > 0
+      ? prisma.subject.findMany({
           where: { id: { in: timetableSubjectIds }, tenantId: session.tenantId },
           orderBy: { name: 'asc' },
-        }),
-        prisma.grade.findMany({
-          where: { studentId, academicYearId, trimestre, subjectId: { in: timetableSubjectIds } },
-          include: { subject: true },
-        }),
-        prisma.subject.findMany({
-          where: {
-            tenantId: session.tenantId,
-            AND: [
-              { code: { not: { startsWith: 'SUB-' } } },
-              { code: { not: { startsWith: 'SUBJ-' } } },
-            ],
-          },
-          select: { name: true, code: true },
-        }),
-        prisma.employee.findMany({
-          where: { tenantId: session.tenantId },
-          select: { firstName: true, lastName: true },
-        }),
-      ])
-    : [[], [], [], []];
+        })
+      : Promise.resolve([]),
+    prisma.grade.findMany({
+      where: { studentId, academicYearId, trimestre },
+      include: { subject: true },
+    }),
+    prisma.subject.findMany({
+      where: {
+        tenantId: session.tenantId,
+        AND: [
+          { code: { not: { startsWith: 'SUB-' } } },
+          { code: { not: { startsWith: 'SUBJ-' } } },
+        ],
+      },
+      select: { name: true, code: true },
+    }),
+    prisma.employee.findMany({
+      where: { tenantId: session.tenantId },
+      select: { firstName: true, lastName: true },
+    }),
+  ]);
 
   // Politique pédagogique de l'école (Lycée /20, CFPPAS Agro /100, Santé LMD /20, Fondamental /20)
   const policy = getGradingPolicyBySchoolType(school?.type, school?.gradingScale);
@@ -86,7 +86,16 @@ export async function GET(request: Request) {
     }
   >();
 
-  for (const subject of timetableSubjectsData) {
+  const candidateSubjects = [...timetableSubjectsData];
+  const seenSubjectIds = new Set(candidateSubjects.map((s) => s.id));
+  for (const grade of grades) {
+    if (grade.subject && !seenSubjectIds.has(grade.subject.id)) {
+      seenSubjectIds.add(grade.subject.id);
+      candidateSubjects.push(grade.subject);
+    }
+  }
+
+  for (const subject of candidateSubjects) {
     if (isNonAcademicSubjectLabel(subject.name)) continue;
     const officialSubject = resolveSubjectLabel(subject, officialSubjects, employees);
     if (isNonAcademicSubjectLabel(officialSubject.name)) continue;

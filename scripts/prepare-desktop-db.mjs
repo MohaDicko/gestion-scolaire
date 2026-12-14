@@ -51,7 +51,7 @@ const prisma = new PrismaClient({ datasources: { db: { url: dbUrl } } });
 async function seedDesktopTemplate() {
   const cfppas = await prisma.school.upsert({
     where: { code: 'CFPPAS' },
-    update: { isSetupComplete: true, isActive: true, type: 'AGRO' },
+    update: { isSetupComplete: true, isActive: true, type: 'AGRO', gradingScale: 100 },
     create: {
       name: 'CFP-PAS Gao',
       code: 'CFPPAS',
@@ -61,6 +61,7 @@ async function seedDesktopTemplate() {
       phoneNumber: '+223 21 82 00 00',
       email: 'contact@cfppas-gao.ml',
       type: 'AGRO',
+      gradingScale: 100,
       motto: 'Agriculture au Sahel • Excellence Agro-Pastorale',
       isSetupComplete: true,
       isActive: true,
