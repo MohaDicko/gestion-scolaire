@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Search, Users, AlertCircle, Loader2, ShieldCheck, Printer, QrCode, CheckSquare, Square, DownloadCloud, Download } from 'lucide-react';
+import { Search, Users, AlertCircle, Loader2, ShieldCheck, Printer, QrCode, CheckSquare, Square, DownloadCloud, Download, Camera } from 'lucide-react';
 import QRCode from 'qrcode';
 import AppLayout from '@/components/AppLayout';
 
@@ -15,22 +15,56 @@ interface Student {
   gender: string;
   photoUrl?: string;
   classroom?: { name: string };
+  enrollments?: Array<{ classroom?: { name: string }; academicYear?: { name: string } }>;
   campus?: { name: string };
   parentName?: string;
 }
 
 import { generateSVGCard } from '@/lib/cardGenerator';
 
-// ─── Composant carte visuelle (preview) ────────────────────────────────────────
-function StudentCardPreview({ student, qrDataUrl, isSelected, onToggle, cardRef }: {
+// ─── Composant carte visuelle (preview PVC CR80 CFP-PAS Gao) ─────────────────
+function StudentCardPreview({ student, qrDataUrl, isSelected, onToggle, onPhotoUpdated, cardRef }: {
   student: Student;
   qrDataUrl: string;
   isSelected: boolean;
   onToggle: () => void;
+  onPhotoUpdated: (studentId: string, photoUrl: string) => void;
   cardRef?: (el: HTMLDivElement | null) => void;
 }) {
   const innerRef = useRef<HTMLDivElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [isExportingPdf, setIsExportingPdf] = useState(false);
+  const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
+
+  const classroomName = student.classroom?.name || student.enrollments?.[0]?.classroom?.name || 'Non affecté';
+  const academicYearName = student.enrollments?.[0]?.academicYear?.name || '2025-2026';
+  const dobFormatted = student.dateOfBirth && !isNaN(new Date(student.dateOfBirth).getTime())
+    ? new Date(student.dateOfBirth).toLocaleDateString('fr-FR')
+    : '—';
+
+  const handlePhotoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setIsUploadingPhoto(true);
+    try {
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const dataUrl = String(reader.result || '');
+        const res = await fetch(`/api/students/${student.id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ photoUrl: dataUrl }),
+        });
+        if (res.ok) {
+          onPhotoUpdated(student.id, dataUrl);
+        }
+        setIsUploadingPhoto(false);
+      };
+      reader.readAsDataURL(file);
+    } catch {
+      setIsUploadingPhoto(false);
+    }
+  };
 
   const downloadAsPDF = async (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -82,22 +116,41 @@ function StudentCardPreview({ student, qrDataUrl, isSelected, onToggle, cardRef 
 
   return (
     <div className="relative group">
-      {/* Boutons d'export PDF et SVG visibles au survol */}
-      <div className="absolute -top-3 -right-3 z-20 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
-        <button 
-          onClick={downloadAsPDF}
-          disabled={isExportingPdf}
-          className="p-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full shadow-xl hover:scale-110 flex items-center justify-center cursor-pointer transition-all"
-          title="Télécharger la carte en format PDF"
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={handlePhotoChange}
+      />
+
+      {/* Boutons d'actions (Photo, PDF, SVG) accessibles sur tactile et bureau */}
+      <div className="absolute -top-3 -right-2 z-20 flex items-center gap-1.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-300">
+        <button
+          type="button"
+          onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}
+          disabled={isUploadingPhoto}
+          className="p-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-full shadow-lg hover:scale-105 flex items-center justify-center cursor-pointer transition-all"
+          title="Ajouter / Changer la photo d'identité"
         >
-          {isExportingPdf ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
+          {isUploadingPhoto ? <Loader2 size={15} className="animate-spin" /> : <Camera size={15} />}
         </button>
         <button 
+          type="button"
+          onClick={downloadAsPDF}
+          disabled={isExportingPdf}
+          className="p-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-full shadow-lg hover:scale-105 flex items-center justify-center cursor-pointer transition-all"
+          title="Télécharger la carte en format PDF"
+        >
+          {isExportingPdf ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}
+        </button>
+        <button 
+          type="button"
           onClick={downloadAsSVG}
-          className="p-2.5 bg-white hover:bg-indigo-50 border border-indigo-100 text-indigo-600 rounded-full shadow-xl hover:scale-110 flex items-center justify-center cursor-pointer transition-all"
+          className="p-2.5 bg-white hover:bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full shadow-lg hover:scale-105 flex items-center justify-center cursor-pointer transition-all"
           title="Télécharger en format SVG"
         >
-          <DownloadCloud size={16} />
+          <DownloadCloud size={15} />
         </button>
       </div>
 
@@ -107,14 +160,14 @@ function StudentCardPreview({ student, qrDataUrl, isSelected, onToggle, cardRef 
           if (cardRef) cardRef(el);
         }}
         onClick={onToggle} 
-        className={`cursor-pointer select-none group/card relative transition-all duration-300 w-full max-w-[280px] mx-auto aspect-[54/85.6] rounded-[1.5rem] p-1 flex flex-col ${
+        className={`cursor-pointer select-none group/card relative transition-all duration-300 w-full max-w-[290px] mx-auto aspect-[54/85.6] rounded-[1.35rem] p-[3px] flex flex-col ${
           isSelected 
-            ? 'shadow-[0_20px_50px_rgba(79,70,229,0.3)] scale-[1.02] bg-gradient-to-br from-indigo-500 to-purple-500' 
-            : 'shadow-lg hover:shadow-2xl bg-zinc-200 dark:bg-zinc-800'
+            ? 'shadow-[0_20px_50px_rgba(4,120,87,0.28)] scale-[1.02] bg-gradient-to-br from-emerald-600 to-amber-500' 
+            : 'shadow-lg hover:shadow-xl bg-slate-200 dark:bg-slate-700'
         }`}
       >
-        {/* Intérieur de la carte */}
-        <div className="w-full h-full bg-gradient-to-b from-indigo-950 to-slate-900 rounded-[1.25rem] overflow-hidden flex flex-col relative">
+        {/* Intérieur de la carte PVC institutionnelle CFP-PAS Gao */}
+        <div className="w-full h-full bg-white rounded-[1.2rem] overflow-hidden flex flex-col relative border border-slate-100">
           
           {/* Bandeau tricolore Mali */}
           <div className="flex h-1.5 shrink-0 w-full">
@@ -123,73 +176,96 @@ function StudentCardPreview({ student, qrDataUrl, isSelected, onToggle, cardRef 
             <div className="flex-1 bg-[#ce1126]" />
           </div>
 
-          {/* Header */}
-          <div className="text-center pt-5 pb-3 relative z-10">
-            <div className="text-[10px] uppercase font-black text-white tracking-[0.08em] leading-tight">CFP-PAS DE GAO</div>
-            <div className="text-[8px] uppercase text-amber-300 font-bold tracking-[0.12em] mt-1">Agro-Pastorale · Carte officielle</div>
-          </div>
-
-          {/* Photo */}
-          <div className="mx-auto w-28 h-28 rounded-full border-[3px] border-indigo-500/30 overflow-hidden bg-slate-800 flex items-center justify-center mt-2 relative z-10 shadow-[0_0_20px_rgba(99,102,241,0.2)]">
-            {student.photoUrl ? (
-              <Image src={student.photoUrl} alt="" fill className="object-cover" />
-            ) : (
-              <Users size={40} className="text-slate-600" />
-            )}
-          </div>
-
-          {/* Nom (Affiché entièrement avec wrap) */}
-          <div className="text-center px-4 mt-4 relative z-10">
-            {/* L'utilisation de break-words et de flex permet d'afficher les noms longs sur plusieurs lignes */}
-            <div className="font-extrabold text-[1.1rem] leading-tight text-white break-words uppercase">
-              {student.firstName} <br />
-              <span className="text-indigo-100">{student.lastName}</span>
-            </div>
-            <div className="text-xs text-indigo-400 font-bold mt-1.5 px-3 py-0.5 bg-indigo-500/10 rounded-full inline-block border border-indigo-500/20">
-              {student.classroom?.name || '—'}
-            </div>
-          </div>
-
-          <div className="mt-auto px-5 pb-5 w-full">
-            <div className="w-full h-[1px] bg-slate-800 mb-4" />
-            <div className="flex justify-between items-end">
-              <div className="flex flex-col gap-2.5">
-                <div>
-                  <div className="text-[8px] text-slate-500 font-bold tracking-widest mb-0.5">MATRICULE</div>
-                  <div className="text-sm font-bold text-white">{student.studentNumber}</div>
+          {/* En-tête institutionnel Vert Agro-Pastoral */}
+          <div className="bg-gradient-to-br from-[#064e3b] via-[#047857] to-[#065f46] px-3.5 pt-2.5 pb-3 text-white relative">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-lg bg-white/95 p-0.5 shrink-0 flex items-center justify-center shadow-xs overflow-hidden">
+                <img src="/logos/cfppas_logo.png" alt="Logo CFP-PAS" className="w-full h-full object-contain" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="text-[10px] font-black tracking-[0.06em] leading-tight uppercase truncate">
+                  CFP-PAS DE GAO
                 </div>
-                <div>
-                  <div className="text-[8px] text-slate-500 font-bold tracking-widest mb-0.5">NÉ(E) LE</div>
-                  <div className="text-sm font-bold text-white">{new Date(student.dateOfBirth).toLocaleDateString('fr-FR')}</div>
+                <div className="text-[7.5px] text-amber-300 font-bold tracking-[0.09em] uppercase mt-0.5">
+                  Carte d&apos;Apprenant • {academicYearName}
                 </div>
               </div>
+            </div>
+          </div>
 
-              {/* QR Code */}
-              <div className="w-16 h-16 bg-white p-1 rounded-xl shadow-lg shrink-0 flex items-center justify-center">
-                {qrDataUrl ? (
-                  <Image src={qrDataUrl} alt="QR" width={60} height={60} className="rounded-lg" />
-                ) : (
-                  <QrCode size={32} className="text-slate-300" />
-                )}
+          {/* Zone centrale : Photo d'identité 3:4 + Identité */}
+          <div className="px-4 pt-3 flex flex-col items-center text-center relative z-10">
+            {/* Cadre Photo d'Identité 3:4 */}
+            <div
+              onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}
+              title="Cliquer pour importer une photo d'identité"
+              className="w-[88px] h-[106px] rounded-xl border-2 border-emerald-700/25 bg-slate-50 overflow-hidden flex flex-col items-center justify-center relative shadow-sm hover:border-emerald-600 transition-colors"
+            >
+              {student.photoUrl ? (
+                <img src={student.photoUrl} alt={`${student.firstName} ${student.lastName}`} className="w-full h-full object-cover" />
+              ) : (
+                <div className="flex flex-col items-center justify-center gap-1 px-2 text-slate-400">
+                  <Camera size={22} className="text-emerald-700/50" />
+                  <span className="text-[8px] font-bold uppercase tracking-wider text-slate-500 leading-tight">
+                    Photo d&apos;identité
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {/* Nom & Prénom */}
+            <div className="mt-2.5 w-full">
+              <div className="font-extrabold text-[15px] leading-tight text-slate-900 uppercase break-words">
+                {student.firstName} <span className="text-emerald-800">{student.lastName}</span>
+              </div>
+              <div className="mt-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-[10px] font-bold inline-block max-w-full truncate">
+                {classroomName}
               </div>
             </div>
           </div>
 
-          {/* Fond design abstrait */}
-          <div className="absolute -top-20 -right-20 w-40 h-40 bg-indigo-600/10 rounded-full blur-3xl" />
-          <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-purple-600/10 rounded-full blur-3xl" />
+          {/* Pied de carte : Matricule, Date de naissance & QR Code */}
+          <div className="mt-auto px-3.5 pb-3 pt-2 w-full">
+            <div className="w-full h-[1px] bg-slate-200 mb-2.5" />
+            <div className="flex justify-between items-end gap-2">
+              <div className="flex flex-col gap-1.5 min-w-0">
+                <div>
+                  <div className="text-[7.5px] text-slate-400 font-bold tracking-widest uppercase">Matricule</div>
+                  <div className="font-mono text-[11.5px] font-bold text-slate-900 whitespace-nowrap">{student.studentNumber}</div>
+                </div>
+                <div>
+                  <div className="text-[7.5px] text-slate-400 font-bold tracking-widest uppercase">Né(e) le</div>
+                  <div className="text-[11px] font-bold text-slate-800 tabular-nums">{dobFormatted}</div>
+                </div>
+              </div>
+
+              {/* QR Code Officiel */}
+              <div className="flex flex-col items-center shrink-0">
+                <div className="w-14 h-14 bg-white p-1 rounded-lg border border-slate-200 shadow-2xs flex items-center justify-center">
+                  {qrDataUrl ? (
+                    <img src={qrDataUrl} alt="QR" className="w-full h-full object-contain" />
+                  ) : (
+                    <QrCode size={28} className="text-slate-300" />
+                  )}
+                </div>
+                <span className="text-[6.5px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">
+                  Vérifié CFP-PAS
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       
       {/* Checkbox status en dessous de la carte */}
-      <div className="mt-4 flex items-center justify-center gap-2 text-sm font-bold transition-colors">
+      <div className="mt-3 flex items-center justify-center gap-2 text-xs font-bold transition-colors">
         {isSelected ? (
-          <span className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
-            <CheckSquare size={16} /> Sélectionné
+          <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
+            <CheckSquare size={15} /> Sélectionné
           </span>
         ) : (
-          <span className="flex items-center gap-2 text-zinc-400">
-            <Square size={16} /> Cliquer pour sélectionner
+          <span className="flex items-center gap-1.5 text-slate-400">
+            <Square size={15} /> Cliquer pour sélectionner
           </span>
         )}
       </div>
@@ -206,35 +282,43 @@ export default function StudentCardsPage() {
   const [selectedStudents, setSelectedStudents] = useState<Set<string>>(new Set());
   const [qrCache, setQrCache] = useState<Record<string, string>>({});
 
+  const handlePhotoUpdated = useCallback((studentId: string, photoUrl: string) => {
+    setStudents((prev) => prev.map((s) => (s.id === studentId ? { ...s, photoUrl } : s)));
+  }, []);
+
   const generateQRCodes = useCallback(async (studs: Student[]) => {
     const cache: Record<string, string> = {};
     await Promise.all(studs.map(async (s) => {
+      const classroomName = s.classroom?.name || s.enrollments?.[0]?.classroom?.name || '';
       const payload = JSON.stringify({
         id: s.id,
         num: s.studentNumber,
         nom: `${s.firstName} ${s.lastName}`,
-        classe: s.classroom?.name || '',
-        url: `https://saheledu.com/portal/${s.id}`,
+        classe: classroomName,
+        ecole: 'CFP-PAS GAO',
       });
       cache[s.id] = await QRCode.toDataURL(payload, {
         width: 200, margin: 1,
-        color: { dark: '#0f172a', light: '#ffffff' }
+        color: { dark: '#064e3b', light: '#ffffff' }
       });
     }));
     setQrCache(cache);
   }, []);
 
   useEffect(() => {
-    setIsLoading(true);
-    fetch(`/api/students?search=${encodeURIComponent(searchTerm)}&pageSize=50`)
-      .then(res => res.json())
-      .then(data => {
-        const items: Student[] = data.items || [];
-        setStudents(items);
-        setIsLoading(false);
-        generateQRCodes(items);
-      })
-      .catch(() => setIsLoading(false));
+    const timer = setTimeout(() => {
+      setIsLoading(true);
+      fetch(`/api/students?search=${encodeURIComponent(searchTerm)}&pageSize=50`)
+        .then(res => res.json())
+        .then(data => {
+          const items: Student[] = data.items || [];
+          setStudents(items);
+          setIsLoading(false);
+          generateQRCodes(items);
+        })
+        .catch(() => setIsLoading(false));
+    }, 220);
+    return () => clearTimeout(timer);
   }, [searchTerm, generateQRCodes]);
 
   const toggleStudent = (id: string) => {
@@ -352,10 +436,10 @@ export default function StudentCardsPage() {
 
           {/* Actions & Stats */}
           <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
-            <div className="flex items-center gap-2 bg-indigo-50 dark:bg-indigo-500/10 rounded-xl px-4 py-2.5 border border-indigo-100 dark:border-indigo-500/20">
-              <Users size={16} className="text-indigo-600 dark:text-indigo-400" />
-              <span className="text-sm font-bold text-indigo-900 dark:text-indigo-300">
-                {students.length} élèves <span className="opacity-40 mx-1">•</span> {selectedStudents.size} sél.
+            <div className="flex items-center gap-2 bg-emerald-50 dark:bg-emerald-500/10 rounded-xl px-4 py-2.5 border border-emerald-200 dark:border-emerald-500/20">
+              <Users size={16} className="text-emerald-700 dark:text-emerald-400" />
+              <span className="text-sm font-bold text-emerald-900 dark:text-emerald-300">
+                {students.length} {students.length > 1 ? 'élèves' : 'élève'} <span className="opacity-40 mx-1">•</span> {selectedStudents.size} sél.
               </span>
             </div>
 
@@ -363,14 +447,14 @@ export default function StudentCardsPage() {
               onClick={toggleAll}
               className="flex items-center gap-2 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-700 px-4 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-95 shadow-sm cursor-pointer"
             >
-              {allSelected ? <CheckSquare size={16} className="text-indigo-600" /> : <Square size={16} className="text-zinc-400" />}
+              {allSelected ? <CheckSquare size={16} className="text-emerald-700" /> : <Square size={16} className="text-zinc-400" />}
               {allSelected ? 'Désélectionner' : 'Tout sélectionner'}
             </button>
 
             <button
               onClick={downloadSelectedPDFs}
               disabled={students.length === 0 || isBatchPdf}
-              className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-zinc-300 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-indigo-500/30 cursor-pointer"
+              className="flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 disabled:bg-zinc-300 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-emerald-700/25 cursor-pointer"
             >
               {isBatchPdf ? <Loader2 size={18} className="animate-spin" /> : <Download size={18} />}
               Télécharger PDF {selectedStudents.size > 0 ? `(${selectedStudents.size})` : '(Tout)'}
@@ -387,13 +471,13 @@ export default function StudentCardsPage() {
         </div>
 
         {/* ── Info Banner ── */}
-        <div className="bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 border border-indigo-100 dark:border-indigo-500/20 rounded-2xl p-5 mb-8 flex items-start sm:items-center gap-4 shadow-sm">
-          <div className="bg-indigo-100 dark:bg-indigo-500/30 p-2.5 rounded-xl shrink-0 shadow-inner">
-            <QrCode size={24} className="text-indigo-700 dark:text-indigo-400" />
+        <div className="bg-gradient-to-r from-emerald-50 to-amber-50/60 dark:from-emerald-950/30 dark:to-amber-950/20 border border-emerald-200/70 dark:border-emerald-700/30 rounded-2xl p-5 mb-8 flex items-start sm:items-center gap-4 shadow-sm">
+          <div className="bg-emerald-100 dark:bg-emerald-500/20 p-2.5 rounded-xl shrink-0 shadow-inner">
+            <Camera size={24} className="text-emerald-700 dark:text-emerald-400" />
           </div>
-          <p className="text-sm text-indigo-900/80 dark:text-indigo-200/80 leading-relaxed font-medium">
-            <strong className="text-indigo-900 dark:text-indigo-100 font-extrabold mr-1">Design Vertical Premium :</strong> 
-            Les cartes sont désormais adaptées au format standard des badges verticaux. Le nom et le prénom s'affichent entièrement sans être coupés. Survolez une carte pour la télécharger individuellement en SVG ou utilisez le bouton ci-dessus pour un export groupé.
+          <p className="text-sm text-emerald-950/80 dark:text-emerald-100/80 leading-relaxed font-medium">
+            <strong className="text-emerald-950 dark:text-emerald-100 font-extrabold mr-1">Badge Officiel PVC CR80 (CFP-PAS Gao) :</strong> 
+            Cliquez directement sur le cadre <em>Photo d&apos;identité</em> d&apos;une carte pour importer la photo de l&apos;apprenant, puis exportez en PDF ou SVG haute définition.
           </p>
         </div>
 
@@ -414,6 +498,7 @@ export default function StudentCardsPage() {
                     qrDataUrl={qrCache[student.id] || ''}
                     isSelected={selectedStudents.has(student.id)}
                     onToggle={() => toggleStudent(student.id)}
+                    onPhotoUpdated={handlePhotoUpdated}
                     cardRef={(el) => (cardRefs.current[student.id] = el)}
                   />
                 ))}
