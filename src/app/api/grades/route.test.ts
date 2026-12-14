@@ -6,7 +6,9 @@ import { getSession } from '@/lib/auth';
 vi.mock('@/lib/prisma', () => ({
   prisma: {
     grade: { create: vi.fn() },
-    subject: { findUnique: vi.fn() },
+    subject: { findUnique: vi.fn(), findFirst: vi.fn() },
+    academicYear: { findFirst: vi.fn() },
+    student: { count: vi.fn() },
   }
 }));
 
@@ -17,7 +19,12 @@ vi.mock('@/lib/auth', () => ({
 const MOCK_SESSION = { id: 'user-1', tenantId: 'tenant-1', role: 'TEACHER' };
 
 describe('POST /api/grades — Saisie des notes pour un trimestre', () => {
-  beforeEach(() => { vi.clearAllMocks(); });
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(prisma.subject.findFirst).mockResolvedValue({ id: 'sub-1' } as any);
+    vi.mocked(prisma.academicYear.findFirst).mockResolvedValue({ id: 'ay-1' } as any);
+    vi.mocked(prisma.student.count).mockImplementation(async (args: any) => args?.where?.id?.in?.length ?? 1);
+  });
 
   it('Retourne 401 si non authentifié', async () => {
     vi.mocked(getSession).mockResolvedValueOnce(null);

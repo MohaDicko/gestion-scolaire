@@ -80,6 +80,9 @@ const MOCK_GRADE = {
 describe('GET /api/grades — Récupération des notes', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    prismaMock.subject.findFirst.mockResolvedValue({ id: 'subj-1' });
+    prismaMock.academicYear.findFirst.mockResolvedValue({ id: 'ay-2026' });
+    prismaMock.student.count.mockImplementation(async (args: any) => args?.where?.id?.in?.length ?? 1);
   });
 
   it('Retourne 401 si aucune session n\'est active', async () => {
@@ -172,6 +175,9 @@ describe('GET /api/grades — Récupération des notes', () => {
 describe('POST /api/grades — Saisie des notes', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    prismaMock.subject.findFirst.mockResolvedValue({ id: 'subj-1' });
+    prismaMock.academicYear.findFirst.mockResolvedValue({ id: 'ay-2026' });
+    prismaMock.student.count.mockImplementation(async (args: any) => args?.where?.id?.in?.length ?? 1);
   });
 
   const validBody = {

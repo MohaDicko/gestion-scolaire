@@ -127,8 +127,9 @@ export function resolveSubjectLabel(
   officialSubjects: SubjectLabelSource[],
   employees: EmployeeLabel[] = [],
 ): SubjectLabelSource {
+  const code = subject.code || '';
   const isImportedCode =
-    subject.code.startsWith('SUB-') || subject.code.startsWith('SUBJ-');
+    code.startsWith('SUB-') || code.startsWith('SUBJ-');
 
   const cleanedName = cleanModuleDisplayName(subject.name, employees);
   const subjectLabel = normalizeLabel(cleanedName);
