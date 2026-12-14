@@ -25,5 +25,5 @@ exports.default = async function afterPack(context) {
 
   const destNodeModules = path.join(resourcesDir, 'standalone', 'node_modules');
   console.log(`[afterPack] Copying standalone node_modules -> ${destNodeModules}`);
-  fs.cpSync(srcNodeModules, destNodeModules, { recursive: true, force: true });
+  fs.cpSync(srcNodeModules, destNodeModules, { recursive: true, force: true, dereference: true });
 };

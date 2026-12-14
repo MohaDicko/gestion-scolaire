@@ -13,7 +13,9 @@ export async function GET(request: Request) {
   const academicYearId = url.searchParams.get('academicYearId');
 
   try {
-    const filters: any = {};
+    const filters: any = {
+      student: { tenantId: session.tenantId },
+    };
     if (academicYearId) filters.academicYearId = academicYearId;
     if (subjectId) filters.subjectId = subjectId;
 
@@ -71,6 +73,17 @@ export async function POST(request: Request) {
       if (isNaN(score) || score < 0 || score > max) {
         return NextResponse.json({ error: `Note invalide pour l'élève ${g.studentId}: ${g.score} (max ${max})` }, { status: 400 });
       }
+    }
+
+    const studentIds = Array.from(new Set(grades.map((g: any) => String(g.studentId))));
+    const [subject, academicYear, validStudentsCount] = await Promise.all([
+      prisma.subject.findFirst({ where: { id: subjectId, tenantId: session.tenantId }, select: { id: true } }),
+      prisma.academicYear.findFirst({ where: { id: academicYearId, tenantId: session.tenantId }, select: { id: true } }),
+      prisma.student.count({ where: { id: { in: studentIds }, tenantId: session.tenantId } }),
+    ]);
+
+    if (!subject || !academicYear || validStudentsCount !== studentIds.length) {
+      return NextResponse.json({ error: 'Ressource introuvable ou hors établissement' }, { status: 403 });
     }
 
     const examTypeMap: Record<string | number, string> = {

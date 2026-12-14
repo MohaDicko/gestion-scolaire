@@ -1,9 +1,30 @@
 import { NextResponse } from 'next/server';
+import crypto from 'node:crypto';
 import { prisma } from '@/lib/prisma';
 
 export async function POST(request: Request) {
   try {
-    const payload = await request.json();
+    const expectedSecret = process.env.ORANGE_MONEY_WEBHOOK_SECRET;
+    if (!expectedSecret) {
+      return NextResponse.json({ error: 'Webhook non configuré' }, { status: 503 });
+    }
+
+    const rawBody = await request.text();
+    const providedSig = request.headers.get('x-om-signature') || request.headers.get('x-webhook-secret') || '';
+    const expectedHmac = crypto.createHmac('sha256', expectedSecret).update(rawBody).digest('hex');
+
+    const matchesSecret =
+      providedSig.length === expectedSecret.length &&
+      crypto.timingSafeEqual(Buffer.from(providedSig), Buffer.from(expectedSecret));
+    const matchesHmac =
+      providedSig.length === expectedHmac.length &&
+      crypto.timingSafeEqual(Buffer.from(providedSig), Buffer.from(expectedHmac));
+
+    if (!matchesSecret && !matchesHmac) {
+      return NextResponse.json({ error: 'Signature webhook invalide' }, { status: 401 });
+    }
+
+    const payload = JSON.parse(rawBody);
     
     console.log('[Orange Money Webhook] Reçu:', payload);
 

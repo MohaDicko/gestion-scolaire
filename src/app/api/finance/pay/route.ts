@@ -16,6 +16,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Données incomplètes' }, { status: 400 });
     }
 
+    if (method !== 'ORANGE_MONEY' && !['ACCOUNTANT', 'SCHOOL_ADMIN', 'SUPER_ADMIN'].includes(session.role)) {
+      return NextResponse.json({ error: 'Accès refusé. Rôle comptable requis pour encaissement direct.' }, { status: 403 });
+    }
+
     // Récupérer la facture
     const invoice = await prisma.invoice.findUnique({
       where: { id: invoiceId }
@@ -62,7 +66,7 @@ export async function POST(request: Request) {
 
       const updatedInvoice = await tx.invoice.update({
         where: { id: invoice.id },
-        data: { status: 'PAID' }
+        data: { status: method === 'ORANGE_MONEY' ? 'PENDING' : 'PAID' }
       });
 
       return { payment, updatedInvoice };

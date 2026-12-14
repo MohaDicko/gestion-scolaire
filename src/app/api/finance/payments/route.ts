@@ -5,16 +5,16 @@ import { getSession } from '@/lib/auth';
 export async function POST(request: Request) {
   try {
     const session = await getSession();
-    const body = await request.json();
-    const tenantId = session?.tenantId || body.tenantId;
-
-    if (!tenantId) {
-      return NextResponse.json({ error: 'Non autorisé: tenant requis' }, { status: 401 });
+    if (!session?.tenantId) {
+      return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
     }
 
-    if (session && !['ACCOUNTANT', 'SCHOOL_ADMIN', 'SUPER_ADMIN'].includes(session.role)) {
+    if (!['ACCOUNTANT', 'SCHOOL_ADMIN', 'SUPER_ADMIN'].includes(session.role)) {
       return NextResponse.json({ error: 'Accès refusé. Rôle comptable requis.' }, { status: 403 });
     }
+
+    const body = await request.json();
+    const tenantId = session.tenantId;
 
     const { invoiceId, amount, method, notes } = body;
 
@@ -78,17 +78,24 @@ export async function POST(request: Request) {
 
 export async function GET(request: Request) {
   const session = await getSession();
+  if (!session?.tenantId) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  if (!['ACCOUNTANT', 'SCHOOL_ADMIN', 'SUPER_ADMIN', 'DIRECTEUR_DES_ETUDES'].includes(session.role)) {
+    return NextResponse.json({ error: 'Accès refusé' }, { status: 403 });
+  }
+
   const { searchParams } = new URL(request.url);
   const studentId = searchParams.get('studentId');
   const invoiceId = searchParams.get('invoiceId');
-  const tenantId = session?.tenantId || searchParams.get('tenantId');
+  const tenantId = session.tenantId;
 
   try {
     const payments = await prisma.payment.findMany({
       where: {
-        ...(tenantId ? { tenantId } : {}),
+        tenantId,
         ...(invoiceId ? { invoiceId } : {}),
-        invoice: studentId ? { studentId } : undefined
+        invoice: studentId ? { studentId, tenantId } : undefined
       },
       include: { invoice: true },
       orderBy: { paymentDate: 'desc' }

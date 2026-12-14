@@ -44,8 +44,8 @@ const nextConfig = {
       "frame-ancestors 'none'",
       // Block all plugins
       "object-src 'none'",
-      // Upgrade insecure requests in production
-      ...(isDev ? [] : ["upgrade-insecure-requests"]),
+      // Upgrade insecure requests only in non-desktop production
+      ...(isDev || isDesktopBuild ? [] : ["upgrade-insecure-requests"]),
     ];
 
     return [
@@ -56,8 +56,8 @@ const nextConfig = {
           { key: 'X-Frame-Options', value: 'DENY' },
           // Prevent MIME type sniffing attacks
           { key: 'X-Content-Type-Options', value: 'nosniff' },
-          // Force HTTPS for 2 years, including subdomains
-          { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+          // Force HTTPS only in non-desktop production
+          ...(isDesktopBuild ? [] : [{ key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' }]),
           // Control referrer information leakage
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           // Restrict browser feature access

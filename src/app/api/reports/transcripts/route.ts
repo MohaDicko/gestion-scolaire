@@ -16,17 +16,21 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'studentId et academicYearId sont requis' }, { status: 400 });
   }
 
+  if (!['SUPER_ADMIN', 'SCHOOL_ADMIN', 'DIRECTEUR_DES_ETUDES', 'CENSEUR', 'TEACHER'].includes(session.role)) {
+    return NextResponse.json({ error: 'Accès refusé' }, { status: 403 });
+  }
+
   const [student, allGrades, enrollment, school] = await Promise.all([
-    prisma.student.findUnique({
-      where: { id: studentId },
+    prisma.student.findFirst({
+      where: { id: studentId, tenantId: session.tenantId },
       include: { campus: { select: { name: true } } },
     }),
     prisma.grade.findMany({
-      where: { studentId, academicYearId },
+      where: { studentId, academicYearId, student: { tenantId: session.tenantId } },
       include: { subject: true },
     }),
     prisma.enrollment.findFirst({
-      where: { studentId, academicYearId },
+      where: { studentId, academicYearId, classroom: { tenantId: session.tenantId } },
       include: {
         classroom: { select: { name: true, level: true, series: true } },
         academicYear: { select: { name: true } },

@@ -41,7 +41,7 @@ export default function ReleveCompetencesPage() {
   const toast = useToast();
 
   // Guard : vérification du type d'école
-  const ALLOWED_SCHOOL_TYPES = ['AGRO'];
+  const ALLOWED_SCHOOL_TYPES = ['AGRO', 'TECHNIQUE'];
   const [schoolType, setSchoolType] = useState<string | null>(null);
   const [schoolTypeLoading, setSchoolTypeLoading] = useState(true);
 
@@ -385,7 +385,7 @@ export default function ReleveCompetencesPage() {
           <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
 
         {/* Toolbar */}
-        <div style={{ background: "white", borderRadius: "16px", padding: "20px 24px", border: "1px solid #f1f5f9", boxShadow: "0 4px 16px rgba(0,0,0,0.04)", display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "flex-end" }}>
+        <div className="no-print" style={{ background: "white", borderRadius: "16px", padding: "20px 24px", border: "1px solid #f1f5f9", boxShadow: "0 4px 16px rgba(0,0,0,0.04)", display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "flex-end" }}>
 
           {/* Badge CFPPAS */}
           <div style={{ display: "flex", alignItems: "center", gap: "8px", background: "rgba(22,101,52,0.08)", borderRadius: "10px", padding: "8px 14px", marginBottom: "auto", marginTop: "auto" }}>

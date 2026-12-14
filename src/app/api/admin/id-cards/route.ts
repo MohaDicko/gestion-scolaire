@@ -9,6 +9,10 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
+    if (!['SUPER_ADMIN', 'SCHOOL_ADMIN', 'DIRECTEUR_DES_ETUDES', 'CENSEUR', 'SURVEILLANT_GENERAL'].includes(user.role)) {
+      return NextResponse.json({ error: 'Accès refusé' }, { status: 403 });
+    }
+
     const { searchParams } = new URL(req.url);
     const classroomId = searchParams.get('classroomId');
 
@@ -22,11 +26,20 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ classrooms });
     }
 
+    const classroom = await prisma.classroom.findFirst({
+      where: { id: classroomId, tenantId: user.tenantId },
+      select: { id: true }
+    });
+    if (!classroom) {
+      return NextResponse.json({ error: 'Classe introuvable ou accès non autorisé' }, { status: 403 });
+    }
+
     // Sinon, on retourne les étudiants de cette classe pour générer leurs cartes
     const enrollments = await prisma.enrollment.findMany({
       where: {
         classroomId,
-        status: 'ACTIVE'
+        status: 'ACTIVE',
+        student: { tenantId: user.tenantId }
       },
       include: {
         student: {

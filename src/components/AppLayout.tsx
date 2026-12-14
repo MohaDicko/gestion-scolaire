@@ -467,7 +467,7 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
   );
 
   return (
-    <div className="flex h-screen w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-hidden">
+    <div className="flex h-screen w-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-hidden print:h-auto print:overflow-visible">
       <a className="skip-link" href="#main-content">Aller au contenu principal</a>
 
       {/* ── Desktop Sidebar (Rétractable fluide façon Tandem) ── */}
@@ -726,7 +726,7 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
         </header>
 
         {/* ── SCROLLABLE WORKSPACE AREA ── */}
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto print:overflow-visible print:h-auto">
           {/* Page Header Banner */}
           {(title || subtitle) && (
             <div className="bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800/80 px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
@@ -763,7 +763,7 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
           </div>
 
           {/* Workspace Footer Officiel CFP-PAS */}
-          <footer className="px-6 py-4 border-t border-slate-200/70 dark:border-[#1E3352] bg-white/50 dark:bg-[#070F1E]/50 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 mb-16 lg:mb-0">
+          <footer className="px-6 py-4 border-t border-slate-200/70 dark:border-[#1E3352] bg-white/50 dark:bg-[#070F1E]/50 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 mb-16 lg:mb-0 print:hidden">
             <p className="font-medium">
               © {new Date().getFullYear()} Centre de Formation Professionnelle Agro-Pastorale (CFP-PAS) • Gao, Mali
             </p>
@@ -777,7 +777,7 @@ export default function AppLayout({ children, title, subtitle, actions, breadcru
       {/* ── BARRE DE NAVIGATION MOBILE RAPIDE (Style Application Native Tandem / PWA) ── */}
       <nav 
         aria-label="Navigation mobile rapide"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#0D1829]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-[#1E3352] px-2 py-1.5 flex items-center justify-around shadow-lg"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#0D1829]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-[#1E3352] px-2 py-1.5 flex items-center justify-around shadow-lg print:hidden"
       >
         <Link
           href="/dashboard"

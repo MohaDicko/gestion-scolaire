@@ -19,13 +19,26 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'classroomId et academicYearId sont requis' }, { status: 400 });
   }
 
+  if (!['SUPER_ADMIN', 'SCHOOL_ADMIN', 'DIRECTEUR_DES_ETUDES', 'CENSEUR', 'TEACHER'].includes(session.role)) {
+    return NextResponse.json({ error: 'Accès refusé' }, { status: 403 });
+  }
+
   try {
-    // 1. Récupérer toutes les notes de la classe pour ce trimestre
+    const classroom = await prisma.classroom.findFirst({
+      where: { id: classroomId, tenantId: session.tenantId },
+      select: { id: true }
+    });
+    if (!classroom) {
+      return NextResponse.json({ error: 'Classe introuvable ou accès non autorisé' }, { status: 403 });
+    }
+
+    // 1. Récupérer toutes les notes de la classe pour ce trimestre (isolé par tenant)
     const grades = await prisma.grade.findMany({
       where: {
         academicYearId,
         trimestre,
         student: {
+          tenantId: session.tenantId,
           enrollments: {
             some: {
               classroomId,

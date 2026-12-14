@@ -196,6 +196,10 @@ async function createWindow() {
     await mainWindow.loadURL(baseUrl);
     writeLog('Loaded URL successfully');
   } catch (err) {
+    if (serverProcess) {
+      serverProcess.kill();
+      serverProcess = null;
+    }
     writeLog(`Startup error: ${err instanceof Error ? err.stack || err.message : String(err)}`);
     dialog.showErrorBox(
       'Erreur de démarrage CFP-PAS Gao',
@@ -218,9 +222,7 @@ app.on('window-all-closed', () => {
     serverProcess.kill();
     serverProcess = null;
   }
-  if (process.platform !== 'darwin') {
-    app.quit();
-  }
+  app.quit();
 });
 
 app.on('before-quit', () => {

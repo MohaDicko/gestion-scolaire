@@ -13,16 +13,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  // Seul l'admin de l'école peut modifier ses settings
-  if (session.role !== 'ADMIN' && session.role !== 'SUPER_ADMIN') {
+  // Seul l'admin de l'école (ou SUPER_ADMIN) peut modifier ses settings
+  if (!['SCHOOL_ADMIN', 'SUPER_ADMIN'].includes(session.role)) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 
   const body = await request.json();
   const { gradingScale, defaultPaymentMethod, defaultTuition, schoolCode } = body;
 
-  // Si schoolCode fourni + session SUPER_ADMIN → mise à jour d'une autre école
-  const targetId = schoolCode
+  // Seul SUPER_ADMIN peut cibler une autre école via schoolCode
+  if (schoolCode && session.role !== 'SUPER_ADMIN') {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
+  const targetId = schoolCode && session.role === 'SUPER_ADMIN'
     ? (await prisma.school.findUnique({ where: { code: schoolCode }, select: { id: true } }))?.id
     : session.tenantId;
 

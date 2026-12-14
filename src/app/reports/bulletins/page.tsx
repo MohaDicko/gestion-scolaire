@@ -438,7 +438,7 @@ export default function BulletinsPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
         {/* ── Filtres (Sticky Toolbar) ── */}
-        <div className="sticky top-[72px] z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-emerald-200/60 dark:border-emerald-900/50 rounded-2xl p-4 sm:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all">
+        <div className="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-emerald-200/60 dark:border-emerald-900/50 rounded-2xl p-4 sm:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all print:hidden">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
             
             {/* Recherche apprenant */}

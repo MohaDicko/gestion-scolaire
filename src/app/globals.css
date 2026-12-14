@@ -44,7 +44,8 @@ body {
 /* ─── LIGHT MODE TOKENS ─────────────────────────────────────────────────── */
 :root {
   /* Font & Theme Tokens CFP-PAS Agro-Pastoral Vert */
-  --font-fiori: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-manrope);
+  --font-fiori: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --fiori-blue: #059669;
   --fiori-blue-hover: #047857;
   --fiori-blue-dim: rgba(5, 150, 105, 0.08);
@@ -74,7 +75,7 @@ body {
   --text:       #051638;
   --text-soft:  #1e293b;
   --text-muted: #5a7088;
-  --text-dim:   #9ca3af;
+  --text-dim:   #64748b;
 
   /* ── CFP-PAS AGRO-PASTORAL GREEN PALETTE ── */
   /* Primary: Agro-Pastoral Green — Agriculture, élevage & excellence */
@@ -386,7 +387,7 @@ body {
 a { text-decoration: none; color: inherit; }
 button { cursor: pointer; font-family: inherit; border: none; background: none; }
 img { max-width: 100%; display: block; }
-code, pre, kbd { font-family: 'JetBrains Mono', monospace; }
+code, pre, kbd { font-family: var(--font-mono), ui-monospace, monospace; }
 
 /* ─── CUSTOM SCROLLBAR ──────────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 4px; height: 4px; }
@@ -1459,7 +1460,7 @@ label {
 .text-muted    { color: var(--text-muted); }
 .text-dim      { color: var(--text-dim); }
 .font-heading  { font-family: var(--font-sans), sans-serif; }
-.font-mono     { font-family: 'JetBrains Mono', monospace; }
+.font-mono     { font-family: var(--font-mono), ui-monospace, monospace; }
 
 .text-center   { text-align: center; }
 .text-right    { text-align: right; }
@@ -1903,7 +1904,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--primary); outli
     display: none !important;
   }
 
-  body, html, main, #main-content {
+  body, html, main, #main-content, .print-a4, .print-ticket-80mm {
     background: #ffffff !important;
     color: #000000 !important;
     padding: 0 !important;
