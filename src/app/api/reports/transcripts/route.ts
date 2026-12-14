@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getSession } from '@/lib/auth';
+import { getModuleDedupeKey, isNonAcademicSubjectLabel, resolveSubjectLabel } from '@/lib/subjectLabels';
 
 // GET /api/reports/transcripts?studentId=&academicYearId=
 // Retourne toutes les notes agrégées par matière sur les 3 trimestres
@@ -20,7 +21,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Accès refusé' }, { status: 403 });
   }
 
-  const [student, allGrades, enrollment, school] = await Promise.all([
+  const [student, allGrades, enrollment, school, officialSubjects, employees] = await Promise.all([
     prisma.student.findFirst({
       where: { id: studentId, tenantId: session.tenantId },
       include: { campus: { select: { name: true } } },
@@ -37,6 +38,20 @@ export async function GET(request: Request) {
       },
     }),
     prisma.school.findUnique({ where: { id: session.tenantId } }),
+    prisma.subject.findMany({
+      where: {
+        tenantId: session.tenantId,
+        AND: [
+          { code: { not: { startsWith: 'SUB-' } } },
+          { code: { not: { startsWith: 'SUBJ-' } } },
+        ],
+      },
+      select: { name: true, code: true },
+    }),
+    prisma.employee.findMany({
+      where: { tenantId: session.tenantId },
+      select: { firstName: true, lastName: true },
+    }),
   ]);
 
   if (!student) return NextResponse.json({ error: 'Élève non trouvé' }, { status: 404 });
@@ -52,11 +67,14 @@ export async function GET(request: Request) {
   const scale = 100;
 
   allGrades.forEach(g => {
-    const key = g.subjectId;
+    if (isNonAcademicSubjectLabel(g.subject.name)) return;
+    const resolved = resolveSubjectLabel(g.subject, officialSubjects, employees);
+    if (isNonAcademicSubjectLabel(resolved.name)) return;
+    const key = getModuleDedupeKey(resolved.name) || g.subjectId;
     if (!subjectMap[key]) {
       subjectMap[key] = {
-        subjectName: g.subject.name,
-        subjectCode: g.subject.code,
+        subjectName: resolved.name,
+        subjectCode: resolved.code,
         coefficient: g.subject.coefficient,
         t1Max: scale, t2Max: scale, t3Max: scale,
       };

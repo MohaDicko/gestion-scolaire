@@ -86,6 +86,9 @@ export function cleanModuleDisplayName(
   employees: EmployeeLabel[] = [],
 ): string {
   let cleaned = rawName
+    // Supprimer les préfixes de numérotation "Module 10 :", "Module 2:", "18 :" sur les bulletins/relevés
+    .replace(/^\s*(?:module|mod\.?)\s*\d+\s*[:.\-–]+\s*/i, '')
+    .replace(/^\s*\d{1,2}\s*[:\-–]+\s*/, '')
     // Supprimer "Lieu: ..." / "Lieu : ..." jusqu'à la fin
     .replace(/\s+lieu\s*:.*$/i, '')
     // Supprimer mentions explicites de lieux connus du CFP-PAS (Château / âteau tronqué, Salle, Atelier, Ferme)
@@ -137,10 +140,14 @@ export function resolveSubjectLabel(
   if (isImportedCode) {
     const officialMatch = officialSubjects
       .filter((candidate) => {
-        const candNorm = normalizeLabel(candidate.name);
+        const candNorm = normalizeLabel(cleanModuleDisplayName(candidate.name, employees));
         return candNorm.length > 0 && subjectLabel.startsWith(candNorm);
       })
-      .sort((a, b) => normalizeLabel(b.name).length - normalizeLabel(a.name).length)[0];
+      .sort(
+        (a, b) =>
+          normalizeLabel(cleanModuleDisplayName(b.name, employees)).length -
+          normalizeLabel(cleanModuleDisplayName(a.name, employees)).length
+      )[0];
 
     if (officialMatch) {
       return {

@@ -39,7 +39,7 @@ describe('Nettoyage des noms de modules pour bulletins et relevés APC (CFP-PAS)
       officialSubjects,
       employees
     );
-    expect(res1.name).toBe('Module 20 : Pratique de l’apiculture');
+    expect(res1.name).toBe('Pratique de l’apiculture');
     expect(res1.code).toBe('MOD-20');
 
     const res2 = resolveSubjectLabel(
@@ -57,5 +57,17 @@ describe('Nettoyage des noms de modules pour bulletins et relevés APC (CFP-PAS)
     expect(isNonAcademicSubjectLabel('et   é')).toBe(true);
     expect(isNonAcademicSubjectLabel('Module 10 : Fertilisation des sols')).toBe(false);
     expect(isNonAcademicSubjectLabel('EPS')).toBe(false);
+  });
+
+  it('supprime le préfixe "Module N :" et "N :" pour n’afficher que le nom de la matière sur les bulletins', () => {
+    expect(cleanModuleDisplayName('Module 10 : Extérieur et éthologie des animaux domestiques')).toBe(
+      'Extérieur et éthologie des animaux domestiques'
+    );
+    expect(cleanModuleDisplayName('Module 13: Legislation et Réglémentation en milieu rural  Zoubeirou Hachimi', employees)).toBe(
+      'Legislation et Réglémentation en milieu rural'
+    );
+    expect(cleanModuleDisplayName('18 : ELEVAGE DES BOVINS, OVINS CAPRINS ET CAMELINS')).toBe(
+      'ELEVAGE DES BOVINS, OVINS CAPRINS ET CAMELINS'
+    );
   });
 });
